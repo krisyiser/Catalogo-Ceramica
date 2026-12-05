@@ -111,10 +111,8 @@ function render(move=true,rebuild=false){
  const base=['inicio','cronologia','contenido'].includes(route), tr=Recorrido.tr;
  const oldPanel=app.querySelector('.viewer-panel');
  if(oldPanel?.open)scrollPositions.set(lastRoute,oldPanel.querySelector('.panel-scroll').scrollTop);
- const horizontal=app.querySelector('.map-scroll')?.scrollLeft||0;
  if(!oldPanel||rebuild){
   Recorrido.leave();app.innerHTML=Recorrido.html();Recorrido.mount();
-  app.querySelector('.map-scroll').scrollLeft=horizontal;
  }
  Recorrido.chrome();current=route;
  const panel=app.querySelector('.viewer-panel'), module=app.querySelector('#module-page'), wall=app.querySelector('#wall');

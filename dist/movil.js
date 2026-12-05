@@ -14,51 +14,9 @@ const AtlasTouch=(()=>{
  }
  const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
  const dist=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
- function bind(root,opts,tr,transition){
-  const sheet=root.querySelector('.specimen-dialog'),map=root.querySelector('#map-area'),lens=root.querySelector('.image-room');
-  let pinch,swipe,skipClick=0,baseY=null,gripMoved=false;
-  const touchOpts={...opts,passive:false};
-  const suppress=()=>{skipClick=performance.now()+360};
-  root.addEventListener('click',e=>{if(performance.now()<skipClick&&e.detail){e.preventDefault();e.stopImmediatePropagation()}},{...opts,capture:true});
-  function endPinch(commit){
-   if(!pinch)return;const p=pinch;pinch=null;p.field.style.removeProperty('transform');p.field.style.removeProperty('transform-origin');p.field.classList.remove('pinching');p.readout.textContent=p.label;
-   if(commit&&(p.scale>1.18||p.scale<.84))transition({direction:p.scale>1?1:-1,index:p.index,clientX:p.x});
-   suppress();
-  }
-  root.addEventListener('touchstart',e=>{
-   const scroll=e.target.closest('.map-scroll');
-   if(e.touches.length===1&&scroll){const a=e.touches[0];swipe={x:a.clientX,y:a.clientY,left:scroll.scrollLeft<=2,right:scroll.scrollLeft+scroll.clientWidth>=scroll.scrollWidth-2};return}
-   swipe=null;
-   if(e.touches.length!==2){if(e.touches.length>2)endPinch(false);return}
-   const field=e.target.closest('.map-field');if(!field)return;
-   e.preventDefault();const [a,b]=e.touches,x=(a.clientX+b.clientX)/2,y=(a.clientY+b.clientY)/2,bounds=field.getBoundingClientRect();
-   const bands=[...field.querySelectorAll('[data-band]')];const index=bands.reduce((best,n,i)=>{const r=n.getBoundingClientRect();const separation=Math.max(r.left-x,x-r.right,0);return separation<best.d?{i,d:separation}:best},{i:0,d:Infinity}).i;
-   const readout=map.querySelector('.zoom span');pinch={field,index,x,start:Math.max(1,dist(a,b)),scale:1,readout,label:readout.textContent};
-   field.style.transformOrigin=(x-bounds.left)+'px '+(y-bounds.top)+'px';field.classList.add('pinching');
-  },touchOpts);
-  root.addEventListener('touchmove',e=>{if(!pinch||e.touches.length!==2)return;e.preventDefault();const p=pinch;p.scale=clamp(dist(...e.touches)/p.start,.6,1.85);p.field.style.transform='scale('+p.scale+')';p.readout.textContent=(parseFloat(p.label)*p.scale).toFixed(1)+'×'},touchOpts);
-  root.addEventListener('touchend',e=>{
-   if(pinch){endPinch(true);return}
-   if(!swipe||e.touches.length)return;
-   const a=e.changedTouches[0],dx=a.clientX-swipe.x,dy=a.clientY-swipe.y;
-   const step=dx<0&&swipe.right?1:dx>0&&swipe.left?-1:0;swipe=null;
-   if(step&&Math.abs(dx)>64&&Math.abs(dx)>Math.abs(dy)*1.7){
-    const next=map.querySelector('[data-near="'+step+'"]:not(:disabled)');
-    if(next){suppress();next.click()}
-   }
-  },opts);
-  root.addEventListener('touchcancel',()=>{swipe=null;endPinch(false)},opts);
-  let motionFrame=0;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  root.addEventListener('scroll',e=>{
-   const sc=e.target;if(!sc.matches?.('.map-scroll')||reduce.matches)return;
-   cancelAnimationFrame(motionFrame);motionFrame=requestAnimationFrame(()=>{
-    const t=sc.scrollLeft/Math.max(1,sc.scrollWidth-sc.clientWidth);
-    sc.closest('.time-map')?.style.setProperty('--glide',(-22*t)+'px');
-    sc.style.setProperty('--yaw',(9*t)+'deg');
-   });
-  },{...opts,capture:true,passive:true});
-  opts.signal.addEventListener('abort',()=>{cancelAnimationFrame(motionFrame)},{once:true});
+ function bind(root,opts,tr){
+  const sheet=root.querySelector('.specimen-dialog'),lens=root.querySelector('.image-room');
+  let baseY=null,gripMoved=false;
   root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
    if(b.hasAttribute('data-sheet')){if(gripMoved){gripMoved=false;return}sheet.classList.toggle('sheet-tall');b.setAttribute('aria-expanded',String(sheet.classList.contains('sheet-tall')))}
   },opts);
