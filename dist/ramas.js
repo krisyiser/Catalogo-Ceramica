@@ -112,10 +112,11 @@ function ContinuousTimeline(root, options){
   l.stem=path(g,l.c.interval?'stem':'stem relative');l.stem.setAttribute('pathLength','100');
   l.mask=document.createElementNS(ns,'mask');l.mask.id='twig-mask-'+i;l.mask.setAttribute('maskUnits','userSpaceOnUse');svg.append(l.mask);
   l.reveal=path(l.mask,'stroke-reveal');l.reveal.setAttribute('pathLength','100');l.stem.setAttribute('mask','url(#'+l.mask.id+')');
+  l.tip=path(g,'growing-tip');l.tip.setAttribute('pathLength','100');
   l.node=nodes[i];
  });
  clusters.filter(c=>c.interval).forEach(c=>{c.bracket=path(svg,'interval-bracket');c.bracket.style.setProperty('--ink',eras[c.period].c)});
- let scale=camera.scale,animation=0,entrance=0,scrollFrame=0,startTime=performance.now(),opening=true;
+ let scale=camera.scale,animation=0,scrollFrame=0;
  let lastWidth=0,lastHeight=0,pointers=new Map(),pinch=null,drag=null,blockClick=0;
  const min=.75,max=4;
  const center=()=>unproject((sc.scrollLeft+sc.clientWidth/2)/scale);
@@ -130,16 +131,16 @@ function ContinuousTimeline(root, options){
   world.style.setProperty('--sub-a',subAlpha);world.style.setProperty('--phase-a',phaseAlpha);
   segments.forEach((el,i)=>{el.style.left=ends[i]*scale+'px';el.style.width=spans[i]*scale+'px'});
   world.querySelector('.empty-era').style.left=(spans[0]*scale/2)+'px';
-  const gap=bound((h-thick)*.145,15,68);
+  const gap=bound((h-thick)*.19,19,76);
   leaves.forEach(l=>{
    const side=l.side,y=mid+side*thick/2,tip=y+side*gap;
    const x=project(l.place)*scale,origin=l.c.interval?(project(l.c.interval[0])+project(l.c.interval[1]))/2:project(l.c.origin);
-   const ox=origin*scale,root=y+side*5;
+   const ox=origin*scale,root=y+(l.c.interval?side*5:0);
    l.x=x;l.node.style.left=x+'px';l.node.style.top=tip+'px';
    const available=(h-thick)/2-gap-l.captionHeight-14;
    l.node.style.setProperty('--node-size',Math.max(30,Math.min(available,78+16*(scale-1)))+'px');
    const d='M '+ox+' '+root+' C '+ox+' '+(root+side*gap*.63)+' '+x+' '+(tip-side*gap*.6)+' '+x+' '+tip;
-   l.stem.setAttribute('d',d);l.reveal.setAttribute('d',d);
+   l.stem.setAttribute('d',d);l.reveal.setAttribute('d',d);l.tip.setAttribute('d',d);
    l.mask.setAttribute('x',Math.min(ox,x)-10);l.mask.setAttribute('y',Math.min(root,tip)-10);
    l.mask.setAttribute('width',Math.abs(ox-x)+20);l.mask.setAttribute('height',Math.abs(root-tip)+20);
   });
@@ -152,17 +153,34 @@ function ContinuousTimeline(root, options){
  }
  function paint(){
   const left=sc.scrollLeft,width=sc.clientWidth,right=left+width;
-  const t=reduce.matches?1:bound((performance.now()-startTime)/540,0,1);
   leaves.forEach(l=>{
-   const inside=Math.min(l.x-left,right-l.x);
-   const pct=(reduce.matches?1:ratio(-52,Math.min(105,width*.23),inside))*(opening?t:1);
-   l.reveal.style.strokeDashoffset=100*(1-pct);l.node.style.setProperty('--grow',pct);
+   // The same camera position always produces the same frame, even mid-gesture.
+   const depth=Math.min(l.x-left,right-l.x);
+   const reach=Math.min(width*.43,205,l.x,total*scale-l.x);
+   const progress=reduce.matches?1:ratio(l.side<0?0:9,reach,depth);
+   if(progress===l.progress)return;
+   l.progress=progress;
+   const stem=ratio(0,.55,progress);
+   const fold=ratio(.55,1,progress);
+   const open=fold*fold*(3-2*fold);
+   l.reveal.style.strokeDashoffset=100*(1-stem);
+   l.tip.style.strokeDashoffset=-99.98*stem;
+   l.tip.style.opacity=ratio(0,.08,progress)*(1-open);
+   l.node.style.setProperty('--unfold',open);
+   l.node.style.setProperty('--caption',ratio(.72,.98,progress));
+   l.node.style.pointerEvents=open>.2?'auto':'none';
   });
   if(sc.clientWidth===lastWidth)camera.position=center();camera.scale=scale;
   const i=bound(Math.floor(camera.position),0,eras.length-1);select.value=String(i);slider.value=1000*left/Math.max(1,sc.scrollWidth-width);
   slider.setAttribute('aria-valuetext',noun(eras[i]));
-  if(opening&&t<1){cancelAnimationFrame(entrance);entrance=requestAnimationFrame(paint)}else opening=false;
  }
+ reduce.addEventListener('change',paint,on);
+ sc.addEventListener('focusin',event=>{
+  const item=event.target.closest('.river-leaf');
+  if(!item?.matches(':focus-visible'))return;
+  const leaf=leaves[nodes.indexOf(item)];
+  if(leaf.progress<1){sc.scrollLeft=leaf.x-sc.clientWidth/2;paint()}
+ },on);
  function scaleAt(next,anchor,local){scale=bound(next,min,max);layout();sc.scrollLeft=anchor*scale-local;paint()}
  function stopMotion(){cancelAnimationFrame(animation);animation=0}
  function animate(toScale,toLeft){
@@ -221,5 +239,5 @@ function ContinuousTimeline(root, options){
   const position=camera.position;lastWidth=sc.clientWidth;lastHeight=sc.clientHeight;stopMotion();measureLabels();layout();sc.scrollLeft=project(position)*scale-lastWidth/2;paint();
  });
  const initial=camera.position;lastWidth=sc.clientWidth;lastHeight=sc.clientHeight;measureLabels();layout();sc.scrollLeft=project(initial)*scale-sc.clientWidth/2;paint();observer.observe(sc);
- signal.addEventListener('abort',()=>{observer.disconnect();stopMotion();cancelAnimationFrame(entrance);cancelAnimationFrame(scrollFrame)},{once:true});
+ signal.addEventListener('abort',()=>{observer.disconnect();stopMotion();cancelAnimationFrame(scrollFrame)},{once:true});
 }
