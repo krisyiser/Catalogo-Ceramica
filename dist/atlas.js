@@ -98,7 +98,7 @@ function sourcePage(f){
 function method(){
  return intro('Guía de lectura','Cómo leer el Atlas','Puedes empezar por una fecha, por la forma de una vasija o por el trabajo de un autor.')+
  '<div class="method"><section><h3>Una pieza, dos preguntas</h3><p>¿Qué ves y dónde apareció? El dibujo de Bandas Ásperas permite observar la decoración de la superficie. En la ficha puedes consultar la escala y hasta qué punto conocemos el lugar del hallazgo.</p>'+link('imagen/IMG-026','Observar Bandas Ásperas')+'</section>'+
- '<section><h3>Cómo avanzar por los periodos</h3><p>Los periodos se recorren de izquierda a derecha. Cada ramificación abre una ficha que explica qué se fechó y en qué lugar. La distancia entre ramas facilita su lectura. Las fechas impresas indican los intervalos publicados, que pueden solaparse. La pestaña Fases relativas reúne las asociaciones sin extremos en años.</p>'+link('cronologia','Explorar las fechas')+'</section>'+
+ '<section><h3>Cómo avanzar por los periodos</h3><p>El eje muestra los periodos de la cronología regional de Pascual Soto (2013, p. 17). Acerca un periodo para leer sus subdivisiones y sus fases locales. Las ramas conservan las fechas o asociaciones de sus propios autores. Las 55 denominaciones están en la colección del recorrido.</p>'+link('cronologia','Explorar las fechas')+'</section>'+
  '<section><h3>Cómo se cuentan las cerámicas</h3><p>El inventario histórico reúne 55 denominaciones. Hay 31 con el rango de tipo y 29 de ellas cuentan con imagen. Al incluir variedades, formas y referencias regionales, 50 denominaciones tienen un ejemplo. El cuadro independiente de Lira López de 2018 tiene 32 tipos y 28 ejemplos identificados. Una figura puede ilustrar varias entradas.</p>'+link('lira','Consultar el cuadro de 2018')+'</section>'+
  '<section><h3>Pequeño glosario</h3>'+table([['Tipo','Categoría con la que un autor agrupa cerámicas que comparten rasgos.'],['Variedad','División que distingue diferencias dentro de un tipo.'],['Engobe','Capa de arcilla fina aplicada a la superficie de una pieza.'],['Pasta','Material que forma el cuerpo de la vasija.'],['Perfil','Dibujo de la sección y el contorno de un recipiente.'],['Procedencia','Lugar y, cuando se conoce, contexto arqueológico donde apareció la pieza.'],['Fase','Periodo definido por un investigador para una secuencia local o regional.']])+'</section>'+
  '<section><h3>Reutilizar y citar</h3><p>Los identificadores enlazan las fichas, imágenes, cronologías y fuentes. Para citar una figura, conserva autor, obra, página, figura, procedencia y escala. Cada registro indica las condiciones conocidas de reproducción.</p><a class="btn" download="Atlas_El_Tajin_corpus.json" href="corpus.json">Descargar datos del corpus</a></section></div>';
@@ -109,14 +109,15 @@ function render(move=true){
  const [route,id]=(location.hash.slice(1)||'inicio').split('/');current=route; if(route==='catalogo'&&id==='sin-fecha'){Object.assign(state.catalogo,{q:'',range:'todo',status:'todo',group:'todo',dating:'no'})}
  document.querySelector('#portada').hidden=route!=='inicio';
  const info=views[route], record=info?.[0][id];
- let body=route==='inicio'||route==='cronologia'?Recorrido.html():state[route]?listPage(route):route==='metodo'?method():record?info[1](record):intro('Consulta','Ficha no encontrada','Revisa el identificador o vuelve al catálogo.')+link('catalogo','Abrir catálogo');
+ let body=route==='inicio'||route==='cronologia'||route==='coleccion'?Recorrido.html():state[route]?listPage(route):route==='metodo'?method():record?info[1](record):intro('Consulta','Ficha no encontrada','Revisa el identificador o vuelve al catálogo.')+link('catalogo','Abrir catálogo');
  app.innerHTML='<section class="page '+(info?'detail':'')+'">'+body+'</section>';
- if(route==='inicio'||route==='cronologia')Recorrido.mount();else Recorrido.leave();
+ Recorrido.chrome();if(route==='inicio'||route==='cronologia'||route==='coleccion')Recorrido.mount();else Recorrido.leave();
  if(state[route])updateResults(route);
  const group=({inicio:'cronologia',fecha:'cronologia',ficha:'catalogo',tipo:'catalogo',lira:'catalogo',imagen:'imagenes',fuente:'fuentes'})[route]||route;
  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+group)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.title=route==='inicio'?title:(record?.denominación||record?.descripción||record?.nombre||record?.título||app.querySelector('h2')?.textContent||'Ficha')+' · '+title;
  if(move){window.scrollTo(0,0);document.querySelector('main').focus({preventScroll:true})}
+ if(route==='coleccion'){requestAnimationFrame(()=>{const wall=document.querySelector('#wall');wall?.scrollIntoView({block:'start'});wall?.focus({preventScroll:true})})}
 }
 app.addEventListener('click',e=>{
  const el=e.target.closest('button');if(!el)return;
