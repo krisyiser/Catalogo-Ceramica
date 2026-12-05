@@ -115,8 +115,8 @@ function ContinuousTimeline(root, options){
   l.node=nodes[i];
  });
  clusters.filter(c=>c.interval).forEach(c=>{c.bracket=path(svg,'interval-bracket');c.bracket.style.setProperty('--ink',eras[c.period].c)});
- let scale=camera.scale,animation=0,scrollFrame=0;
- let lastWidth=0,lastHeight=0,pointers=new Map(),pinch=null,drag=null,blockClick=0;
+ let scale=camera.scale,animation=0,scrollFrame=0,coasting=false;
+ let lastWidth=0,lastHeight=0,pointers=new Map(),pinch=null,drag=null,blockClick=false;
  const min=.75,max=4;
  const center=()=>positionAt(sc.scrollLeft+sc.clientWidth/2,scale);
  function measureLabels(){leaves.forEach(l=>{l.captionHeight=l.node.querySelector('.twig-caption').offsetHeight})}
@@ -196,7 +196,13 @@ function ContinuousTimeline(root, options){
   }
   slider.setAttribute('aria-valuetext',atInventory?inventoryTag+' · '+undated[entry].denominación:noun(eras[i]));
  }
- reduce.addEventListener('change',paint,on);
+ const hint=map.querySelector('.river-hint'),staticHint=hint.textContent;
+ function motionPreference(){
+  if(reduce.matches&&coasting)stopMotion();
+  hint.textContent=reduce.matches||!navigator.maxTouchPoints?staticHint:tr('Desliza rápido para seguir hacia el inventario. Toca para frenar.','Swipe quickly to coast toward the inventory. Tap to stop.');
+  paint();
+ }
+ reduce.addEventListener('change',motionPreference,on);
  sc.addEventListener('focusin',event=>{
   const inventoryEntry=registers[inventoryItems.indexOf(event.target)];
   if(inventoryEntry && inventoryEntry.progress<1 && event.target.matches(':focus-visible')){
@@ -208,7 +214,27 @@ function ContinuousTimeline(root, options){
   if(leaf.progress<1){sc.scrollLeft=leaf.x-sc.clientWidth/2;paint()}
  },on);
  function scaleAt(next,anchor,local){scale=bound(next,min,max);layout();sc.scrollLeft=screenX(anchor,scale)-local;paint()}
- function stopMotion(){cancelAnimationFrame(animation);animation=0}
+ function stopMotion(){cancelAnimationFrame(animation);animation=0;coasting=false}
+ function coast(speed){
+  if(reduce.matches||Math.abs(speed)<.35)return;
+  const velocity=bound(speed,-5.5,5.5),start=performance.now(),left=sc.scrollLeft;
+  const limit=sc.scrollWidth-sc.clientWidth,decay=390;
+  if((velocity<0&&left<=0)||(velocity>0&&left>=limit))return;
+  coasting=true;
+  function frame(now){
+   const remaining=Math.exp(-Math.max(0,now-start)/decay);
+   const position=left+velocity*decay*(1-remaining);
+   sc.scrollLeft=bound(position,0,limit);paint();
+   if(position<=0||position>=limit||Math.abs(velocity)*remaining<.035)stopMotion();
+   else animation=requestAnimationFrame(frame);
+  }
+  animation=requestAnimationFrame(frame);
+ }
+ // Measure the release, not the entire swipe. Holding a finger still parks the view.
+ function sample(samples,x,time){
+  samples.push({x,time});
+  while(samples.length>1&&samples[0].time<time-110)samples.shift();
+ }
  function animate(toScale,toLeft){
   stopMotion();const oldScale=scale,oldLeft=sc.scrollLeft,start=performance.now();
   function frame(now){const t=reduce.matches?1:bound((now-start)/480,0,1),ease=t*t*(3-2*t);
@@ -235,28 +261,45 @@ function ContinuousTimeline(root, options){
  // Pointer capture keeps the camera on the same coordinate throughout a pinch or a drag.
  function pair(){const [a,b]=pointers.values();return {dist:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),x:(a.x+b.x)/2}}
  sc.addEventListener('pointerdown',e=>{
-  if(e.button!==0)return;stopMotion();pointers.set(e.pointerId,{x:localX(e),y:e.clientY});
-  if(pointers.size===1){drag={x:localX(e),left:sc.scrollLeft,moved:false};return}
-  if(pointers.size===2){const p=pair();pinch={scale,dist:p.dist,anchor:positionAt(sc.scrollLeft+p.x,scale)};drag=null;for(const id of pointers.keys())sc.setPointerCapture(id);blockClick=Infinity}
+  if(e.button!==0)return;
+  const braking=coasting,x=localX(e);
+  stopMotion();pointers.set(e.pointerId,{x,y:e.clientY});
+  if(pointers.size===1){
+   blockClick=braking;
+   if(braking)e.preventDefault();
+   drag={x,left:sc.scrollLeft,moved:false,samples:e.pointerType==='touch'?[{x,time:e.timeStamp}]:null};
+   return;
+  }
+  if(pointers.size===2){const p=pair();pinch={scale,dist:p.dist,anchor:positionAt(sc.scrollLeft+p.x,scale)};drag=null;for(const id of pointers.keys())sc.setPointerCapture(id);blockClick=true}
  },on);
  sc.addEventListener('pointermove',e=>{
   if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:localX(e),y:e.clientY});
   if(pinch&&pointers.size>=2){const p=pair();scaleAt(pinch.scale*p.dist/pinch.dist,pinch.anchor,p.x);return}
-  if(!drag)return;const delta=localX(e)-drag.x;
-  if(Math.abs(delta)>4&&!drag.moved){drag.moved=true;sc.setPointerCapture(e.pointerId);sc.classList.add('dragging')}
+  if(!drag)return;const x=localX(e),delta=x-drag.x;
+  if(drag.samples)sample(drag.samples,x,e.timeStamp);
+  if(Math.abs(delta)>4&&!drag.moved){drag.moved=true;blockClick=true;sc.setPointerCapture(e.pointerId);sc.classList.add('dragging')}
   if(drag.moved){sc.scrollLeft=drag.left-delta;paint()}
  },on);
  function release(e){
   if(e.type==='lostpointercapture'&&e.target!==sc)return;
   if(!pointers.delete(e.pointerId))return;
-  if(pinch||drag?.moved)blockClick=performance.now()+280;
+  if(e.type==='pointerup'&&!pointers.size&&drag?.moved&&drag.samples){
+   sample(drag.samples,localX(e),e.timeStamp);
+   const first=drag.samples[0],last=drag.samples.at(-1);
+   if(last.time>first.time)coast((first.x-last.x)/(last.time-first.time));
+  }
   pinch=null;sc.classList.remove('dragging');
   if(pointers.size===1){const a=[...pointers.values()][0];drag={x:a.x,left:sc.scrollLeft,moved:true}}else drag=null;
  }
  for(const evt of ['pointerup','pointercancel','lostpointercapture'])sc.addEventListener(evt,release,on);
  sc.addEventListener('pointerleave',e=>{if(!sc.hasPointerCapture(e.pointerId))release(e)},on);
- sc.addEventListener('click',e=>{if(e.detail&&performance.now()<blockClick){e.preventDefault();e.stopImmediatePropagation()}},{...on,capture:true});
+ sc.addEventListener('click',e=>{if(e.detail&&blockClick){e.preventDefault();e.stopImmediatePropagation()}},{...on,capture:true});
+ document.addEventListener('pointerdown',e=>{if(coasting&&!sc.contains(e.target))stopMotion()},{...on,capture:true});
+ document.addEventListener('keydown',()=>{if(coasting)stopMotion()},{...on,capture:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMotion()},on);
+ window.addEventListener('hashchange',stopMotion,on);
  sc.addEventListener('wheel',e=>{
+  if(coasting)stopMotion();
   if(e.ctrlKey||e.metaKey){e.preventDefault();stopMotion();const local=localX(e);scaleAt(scale*Math.exp(-e.deltaY*.008),positionAt(sc.scrollLeft+local,scale),local)}
   else if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();stopMotion();sc.scrollLeft+=e.deltaY*(e.deltaMode===1?16:1);paint()}
  },{...on,passive:false});
@@ -265,6 +308,6 @@ function ContinuousTimeline(root, options){
   if(sc.clientWidth===lastWidth&&sc.clientHeight===lastHeight)return;
   const position=camera.position;lastWidth=sc.clientWidth;lastHeight=sc.clientHeight;stopMotion();measureLabels();layout();sc.scrollLeft=screenX(position,scale)-lastWidth/2;paint();
  });
- const initial=camera.position;lastWidth=sc.clientWidth;lastHeight=sc.clientHeight;measureLabels();layout();sc.scrollLeft=screenX(initial,scale)-sc.clientWidth/2;paint();observer.observe(sc);
+ const initial=camera.position;lastWidth=sc.clientWidth;lastHeight=sc.clientHeight;measureLabels();layout();sc.scrollLeft=screenX(initial,scale)-sc.clientWidth/2;motionPreference();observer.observe(sc);
  signal.addEventListener('abort',()=>{observer.disconnect();stopMotion();cancelAnimationFrame(scrollFrame)},{once:true});
 }
