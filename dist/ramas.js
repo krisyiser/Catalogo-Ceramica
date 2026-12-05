@@ -76,11 +76,14 @@ function ContinuousTimeline(root, options){
  const inventoryItems=[...world.querySelectorAll('.register-row button')];
  const inventoryLead=.65;
  const step=z=>142*(.72+.28*z);
+ const firstPiece=Math.min(...leaves.map(l=>project(l.place)));
+ const leadSpace=z=>Math.max(0,lastWidth/2-firstPiece*z);
  // Both branches share a camera. Inventory positions count alphabetical entries beyond the axis.
  function screenX(position,z){
-  return position<=eras.length?project(position)*z:total*z+(position-eras.length)*step(z);
+  return leadSpace(z)+(position<=eras.length?project(position)*z:total*z+(position-eras.length)*step(z));
  }
  function positionAt(pixel,z){
+  pixel-=leadSpace(z);
   return pixel<total*z?unproject(pixel/z):eras.length+(pixel-total*z)/step(z);
  }
  const itemPosition=i=>eras.length+inventoryLead+i+.5;
@@ -123,7 +126,11 @@ function ContinuousTimeline(root, options){
  function layout(){
   const h=sc.clientHeight,mid=h*.5,subAlpha=ratio(1.05,1.75,scale),phaseAlpha=ratio(1.95,2.85,scale);
   const thick=46+20*subAlpha+18*phaseAlpha;
-  world.style.width=screenX(worldEnd,scale)+'px';
+  // Leave enough scrollable room to center either end piece.
+  const lead=leadSpace(scale),end=screenX(worldEnd,scale);
+  world.style.marginLeft=lead+'px';
+  world.style.width=Math.max(end-lead,screenX(registers.at(-1).position,scale)-lead+sc.clientWidth/2)+'px';
+  world.querySelector('.register').style.width=(end-lead-total*scale)+'px';
   world.style.setProperty('--axis-end',total*scale+'px');
   world.style.setProperty('--archive-step',step(scale)+'px');
   world.style.setProperty('--archive-lead',inventoryLead*step(scale)+'px');
@@ -133,13 +140,14 @@ function ContinuousTimeline(root, options){
   world.style.setProperty('--sub-a',subAlpha);world.style.setProperty('--phase-a',phaseAlpha);
   segments.forEach((el,i)=>{el.style.left=ends[i]*scale+'px';el.style.width=spans[i]*scale+'px'});
   world.querySelector('.empty-era').style.left=(spans[0]*scale/2)+'px';
-  const gap=bound((h-thick)*.19,19,76);
+  const halfSpace=(h-thick)/2,preferredGap=bound((h-thick)*.19,19,76);
   leaves.forEach(l=>{
+   const gap=bound(halfSpace-l.captionHeight-40,4,preferredGap);
    const side=l.side,y=mid+side*thick/2,tip=y+side*gap;
    const x=project(l.place)*scale,origin=l.c.interval?(project(l.c.interval[0])+project(l.c.interval[1]))/2:project(l.c.origin);
    const ox=origin*scale,root=y+(l.c.interval?side*5:0);
-   l.x=x;l.node.style.left=x+'px';l.node.style.top=tip+'px';
-   const available=(h-thick)/2-gap-l.captionHeight-14;
+   l.x=x+lead;l.node.style.left=x+'px';l.node.style.top=tip+'px';
+   const available=halfSpace-gap-l.captionHeight-14;
    l.node.style.setProperty('--node-size',Math.max(30,Math.min(available,78+16*(scale-1)))+'px');
    const d='M '+ox+' '+root+' C '+ox+' '+(root+side*gap*.63)+' '+x+' '+(tip-side*gap*.6)+' '+x+' '+tip;
    l.stem.setAttribute('d',d);l.reveal.setAttribute('d',d);l.tip.setAttribute('d',d);
@@ -158,7 +166,7 @@ function ContinuousTimeline(root, options){
   leaves.forEach(l=>{
    // The same camera position always produces the same frame, even mid-gesture.
    const depth=Math.min(l.x-left,right-l.x);
-   const reach=Math.min(width*.43,205,l.x,total*scale-l.x);
+   const reach=Math.min(width*.43,205,l.x,screenX(eras.length,scale)-l.x);
    const progress=reduce.matches?1:ratio(l.side<0?0:9,reach,depth);
    if(progress===l.progress)return;
    l.progress=progress;
@@ -199,7 +207,7 @@ function ContinuousTimeline(root, options){
  const hint=map.querySelector('.river-hint'),staticHint=hint.textContent;
  function motionPreference(){
   if(reduce.matches&&coasting)stopMotion();
-  hint.textContent=reduce.matches||!navigator.maxTouchPoints?staticHint:tr('Desliza rápido para seguir hacia el inventario. Toca para frenar.','Swipe quickly to coast toward the inventory. Tap to stop.');
+  hint.textContent=reduce.matches||!navigator.maxTouchPoints?staticHint:tr('Desliza rápido para avanzar. Toca para frenar y centrar la pieza más cercana.','Swipe quickly to coast. Tap to stop and center the nearest piece.');
   paint();
  }
  reduce.addEventListener('change',motionPreference,on);
@@ -215,17 +223,31 @@ function ContinuousTimeline(root, options){
  },on);
  function scaleAt(next,anchor,local){scale=bound(next,min,max);layout();sc.scrollLeft=screenX(anchor,scale)-local;paint()}
  function stopMotion(){cancelAnimationFrame(animation);animation=0;coasting=false}
+ function centerNearest(){
+  const half=sc.clientWidth/2,middle=sc.scrollLeft+half;
+  let offset=null;
+  function consider(x){
+   const dx=x-middle;
+   if(Math.abs(dx)<=half && (offset===null||Math.abs(dx)<Math.abs(offset)))offset=dx;
+  }
+  leaves.forEach(l=>consider(l.x));
+  registers.forEach(r=>consider(screenX(r.position,scale)));
+  if(offset===null||Math.abs(offset)<.5)return;
+  const goal=bound(sc.scrollLeft+offset,0,sc.scrollWidth-sc.clientWidth);
+  if(reduce.matches){sc.scrollLeft=goal;paint();return}
+  animate(scale,goal,bound(180+Math.abs(offset)*.55,180,340));
+ }
  function coast(speed){
-  if(reduce.matches||Math.abs(speed)<.35)return;
+  if(reduce.matches||Math.abs(speed)<.35){centerNearest();return}
   const velocity=bound(speed,-5.5,5.5),start=performance.now(),left=sc.scrollLeft;
   const limit=sc.scrollWidth-sc.clientWidth,decay=390;
-  if((velocity<0&&left<=0)||(velocity>0&&left>=limit))return;
+  if((velocity<0&&left<=0)||(velocity>0&&left>=limit)){centerNearest();return}
   coasting=true;
   function frame(now){
    const remaining=Math.exp(-Math.max(0,now-start)/decay);
    const position=left+velocity*decay*(1-remaining);
    sc.scrollLeft=bound(position,0,limit);paint();
-   if(position<=0||position>=limit||Math.abs(velocity)*remaining<.035)stopMotion();
+   if(position<=0||position>=limit||Math.abs(velocity)*remaining<.035){stopMotion();centerNearest()}
    else animation=requestAnimationFrame(frame);
   }
   animation=requestAnimationFrame(frame);
@@ -235,9 +257,9 @@ function ContinuousTimeline(root, options){
   samples.push({x,time});
   while(samples.length>1&&samples[0].time<time-110)samples.shift();
  }
- function animate(toScale,toLeft){
+ function animate(toScale,toLeft,duration=480){
   stopMotion();const oldScale=scale,oldLeft=sc.scrollLeft,start=performance.now();
-  function frame(now){const t=reduce.matches?1:bound((now-start)/480,0,1),ease=t*t*(3-2*t);
+  function frame(now){const t=reduce.matches?1:bound((now-start)/duration,0,1),ease=t*t*(3-2*t);
    if(toScale!==oldScale){scale=oldScale+(toScale-oldScale)*ease;layout()}
    sc.scrollLeft=oldLeft+(toLeft-oldLeft)*ease;paint();
    if(t<1)animation=requestAnimationFrame(frame);else animation=0;
@@ -251,7 +273,7 @@ function ContinuousTimeline(root, options){
   if(b.dataset.scale){const levels=[min,1,1.65,2.6,max],dir=Number(b.dataset.scale);const target=dir>0?levels.find(v=>v>scale+.02):levels.slice().reverse().find(v=>v<scale-.02);if(target)zoomTo(target,sc.clientWidth/2)}
   if(b.dataset.era!==undefined){
    const i=+b.dataset.era;
-   const local=e.detail?localX(e):bound(project(i+.5)*scale-sc.scrollLeft,0,sc.clientWidth);
+   const local=e.detail?localX(e):bound(screenX(i+.5,scale)-sc.scrollLeft,0,sc.clientWidth);
    zoomTo(scale<1.7?1.9:scale<3?3.3:1,local);
   }
  },on);
@@ -267,7 +289,7 @@ function ContinuousTimeline(root, options){
   if(pointers.size===1){
    blockClick=braking;
    if(braking)e.preventDefault();
-   drag={x,left:sc.scrollLeft,moved:false,samples:e.pointerType==='touch'?[{x,time:e.timeStamp}]:null};
+   drag={x,left:sc.scrollLeft,moved:false,braking,samples:e.pointerType==='touch'?[{x,time:e.timeStamp}]:null};
    return;
   }
   if(pointers.size===2){const p=pair();pinch={scale,dist:p.dist,anchor:positionAt(sc.scrollLeft+p.x,scale)};drag=null;for(const id of pointers.keys())sc.setPointerCapture(id);blockClick=true}
@@ -286,7 +308,9 @@ function ContinuousTimeline(root, options){
   if(e.type==='pointerup'&&!pointers.size&&drag?.moved&&drag.samples){
    sample(drag.samples,localX(e),e.timeStamp);
    const first=drag.samples[0],last=drag.samples.at(-1);
-   if(last.time>first.time)coast((first.x-last.x)/(last.time-first.time));
+   coast(last.time>first.time?(first.x-last.x)/(last.time-first.time):0);
+  }else if(e.type==='pointerup'&&!pointers.size&&drag?.braking&&drag.samples){
+   centerNearest();
   }
   pinch=null;sc.classList.remove('dragging');
   if(pointers.size===1){const a=[...pointers.values()][0];drag={x:a.x,left:sc.scrollLeft,moved:true}}else drag=null;
