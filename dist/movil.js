@@ -14,7 +14,7 @@ const AtlasTouch=(()=>{
  }
  const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
  const dist=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
- function bind(root,opts,tr){
+ function bind(root,opts,tr,closeSheet){
   const sheet=root.querySelector('.specimen-dialog'),lens=root.querySelector('.image-room');
   let baseY=null,gripMoved=false;
   root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -23,7 +23,7 @@ const AtlasTouch=(()=>{
   root.addEventListener('pointerdown',e=>{const grip=e.target.closest('.sheet-grip');if(!grip)return;gripMoved=false;baseY=e.clientY;grip.setPointerCapture(e.pointerId)},opts);
   root.addEventListener('pointermove',e=>{if(baseY==null||!e.target.closest('.sheet-grip'))return;sheet.style.setProperty('--sheet-drag',clamp((e.clientY-baseY)*.35,-14,60)+'px')},opts);
   root.addEventListener('pointerup',e=>{if(baseY==null)return;const delta=e.clientY-baseY;baseY=null;sheet.style.removeProperty('--sheet-drag');if(Math.abs(delta)<26)return;gripMoved=true;
-   if(delta>0&&!sheet.classList.contains('sheet-tall')){sheet.close();return}
+   if(delta>0&&!sheet.classList.contains('sheet-tall')){closeSheet();return}
    sheet.classList.toggle('sheet-tall',delta<0);sheet.querySelector('.sheet-grip')?.setAttribute('aria-expanded',String(delta<0));
   },opts);
   root.addEventListener('pointercancel',()=>{baseY=null;sheet.style.removeProperty('--sheet-drag')},opts);
