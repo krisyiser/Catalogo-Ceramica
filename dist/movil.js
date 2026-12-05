@@ -10,13 +10,12 @@ const AtlasTouch=(()=>{
  };
  function icon(name){return '<svg class="touch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[name]+'</svg>'}
  function dialogs(tr){
-  return '<dialog class="map-room" aria-labelledby="map-room-title"><div class="room-title"><strong id="map-room-title">'+tr('Recorrer la línea del tiempo','Explore the timeline')+'</strong><button data-room-close>'+icon('close')+tr('Cerrar','Close')+'</button></div><div class="room-slot"></div></dialog>'+
-  '<dialog class="image-room" aria-labelledby="lens-title"><header class="lens-top"><strong id="lens-title"></strong><button data-lens-close>'+icon('close')+tr('Cerrar','Close')+'</button></header><div class="lens-stage"><img alt="" draggable="false"></div><div class="lens-controls"><button data-lens-minus aria-label="'+tr('Alejar imagen','Zoom out')+'">−</button><button data-lens-reset aria-label="'+tr('Restablecer imagen','Reset image')+'">1×</button><button data-lens-plus aria-label="'+tr('Acercar imagen','Zoom in')+'">+</button></div><p class="lens-hint">'+tr('Separa dos dedos para ampliar. Arrastra para ver el detalle.','Pinch to zoom. Drag to inspect a detail.')+'</p></dialog>';
+  return '<dialog class="image-room" aria-labelledby="lens-title"><header class="lens-top"><strong id="lens-title"></strong><button data-lens-close>'+icon('close')+tr('Cerrar','Close')+'</button></header><div class="lens-stage"><img alt="" draggable="false"></div><div class="lens-controls"><button data-lens-minus aria-label="'+tr('Alejar imagen','Zoom out')+'">−</button><button data-lens-reset aria-label="'+tr('Restablecer imagen','Reset image')+'">1×</button><button data-lens-plus aria-label="'+tr('Acercar imagen','Zoom in')+'">+</button></div><p class="lens-hint">'+tr('Separa dos dedos para ampliar. Arrastra para ver el detalle.','Pinch to zoom. Drag to inspect a detail.')+'</p></dialog>';
  }
  const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
  const dist=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
- function bind(root,opts,tr,transition,periods,goToPeriod){
-  const room=root.querySelector('.map-room'), sheet=root.querySelector('.specimen-dialog'),home=root.querySelector('.map-home'),map=root.querySelector('#map-area'),lens=root.querySelector('.image-room');
+ function bind(root,opts,tr,transition){
+  const sheet=root.querySelector('.specimen-dialog'),map=root.querySelector('#map-area'),lens=root.querySelector('.image-room');
   let pinch,swipe,skipClick=0,baseY=null,gripMoved=false;
   const touchOpts={...opts,passive:false};
   const suppress=()=>{skipClick=performance.now()+360};
@@ -49,10 +48,6 @@ const AtlasTouch=(()=>{
    }
   },opts);
   root.addEventListener('touchcancel',()=>{swipe=null;endPinch(false)},opts);
-  const dock=document.createElement('div');dock.className='floating-axis';dock.hidden=true;
-  dock.setAttribute('role','group');dock.setAttribute('aria-label',tr('Eje flotante: ir a un periodo','Floating timeline: jump to a period'));
-  dock.innerHTML=periods.map((p,i)=>'<button style="--era:'+p.color+'" data-jump-period="'+i+'">'+p.name+'</button>').join('');root.append(dock);
-  const dockObserver=new IntersectionObserver(entries=>{const r=entries.at(-1).boundingClientRect;dock.hidden=room.open||r.bottom>0});dockObserver.observe(home);
   let motionFrame=0;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   root.addEventListener('scroll',e=>{
@@ -63,15 +58,10 @@ const AtlasTouch=(()=>{
     sc.style.setProperty('--yaw',(9*t)+'deg');
    });
   },{...opts,capture:true,passive:true});
-  opts.signal.addEventListener('abort',()=>{dockObserver.disconnect();cancelAnimationFrame(motionFrame)},{once:true});
-  function closeRoom(){if(room.open)room.close()}
+  opts.signal.addEventListener('abort',()=>{cancelAnimationFrame(motionFrame)},{once:true});
   root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-   if(b.hasAttribute('data-room')){if(room.open){closeRoom();return}room.querySelector('.room-slot').append(map);room.showModal();document.body.classList.add('room-open');dock.hidden=true;room.querySelector('[data-room-close]').focus({preventScroll:true})}
-   if(b.hasAttribute('data-room-close'))closeRoom();
-   if(b.dataset.jumpPeriod!==undefined){goToPeriod(Number(b.dataset.jumpPeriod));home.scrollIntoView({block:'start',behavior:'instant'});root.querySelector('.map-scroll')?.focus({preventScroll:true})}
    if(b.hasAttribute('data-sheet')){if(gripMoved){gripMoved=false;return}sheet.classList.toggle('sheet-tall');b.setAttribute('aria-expanded',String(sheet.classList.contains('sheet-tall')))}
   },opts);
-  room.addEventListener('close',()=>{home.append(map);document.body.classList.remove('room-open');dock.hidden=home.getBoundingClientRect().bottom>0;map.querySelector('[data-room]')?.focus({preventScroll:true})},opts);
   root.addEventListener('pointerdown',e=>{const grip=e.target.closest('.sheet-grip');if(!grip)return;gripMoved=false;baseY=e.clientY;grip.setPointerCapture(e.pointerId)},opts);
   root.addEventListener('pointermove',e=>{if(baseY==null||!e.target.closest('.sheet-grip'))return;sheet.style.setProperty('--sheet-drag',clamp((e.clientY-baseY)*.35,-14,60)+'px')},opts);
   root.addEventListener('pointerup',e=>{if(baseY==null)return;const delta=e.clientY-baseY;baseY=null;sheet.style.removeProperty('--sheet-drag');if(Math.abs(delta)<26)return;gripMoved=true;
@@ -93,7 +83,7 @@ const AtlasTouch=(()=>{
   function setScale(n,x=0,y=0){const next=clamp(n,1,6);dx=x-(x-dx)*next/scale;dy=y-(y-dy)*next/scale;scale=next;paint()}
   function startGesture(){const [a,b]=pointers.values();if(!a){gesture=null;return}const pa=point(a),pb=b?point(b):pa;gesture={x:(pa.x+pb.x)/2,y:(pa.y+pb.y)/2,d:b?Math.max(1,dist(a,b)):1,scale,dx,dy}}
   root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-   if(b.dataset.lens){const row=I[b.dataset.lens];if(!row)return;opener=b;scale=1;dx=dy=0;lastTap=0;lens.querySelector('#lens-title').textContent=row.descripción;img.src=row.archivo;img.alt=row.descripción;lens.showModal();document.body.classList.add('lens-open');paint();lens.querySelector('[data-lens-close]').focus({preventScroll:true})}
+   if(b.dataset.lens){const row=I[b.dataset.lens];if(!row)return;const file=b.dataset.view>0?row.archivos_complementarios?.[Number(b.dataset.view)-1]:row;if(!file)return;opener=b;scale=1;dx=dy=0;lastTap=0;lens.querySelector('#lens-title').textContent=row.descripción;img.src=file.archivo;img.alt=file.contenido||row.descripción;lens.showModal();document.body.classList.add('lens-open');paint();lens.querySelector('[data-lens-close]').focus({preventScroll:true})}
    if(!lens.open)return;if(b.hasAttribute('data-lens-close'))lens.close();
    if(b.hasAttribute('data-lens-plus'))setScale(scale*1.5);
    if(b.hasAttribute('data-lens-minus'))setScale(scale/1.5);

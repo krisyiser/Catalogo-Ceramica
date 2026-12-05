@@ -80,7 +80,7 @@ function liraPage(r){
 function imagePage(r){
  const files=[r,...r.archivos_complementarios||[]];
  return link('imagenes','Volver al banco de imágenes','back')+intro('Registro iconográfico · '+r.id,r.descripción,r.procedencia)+
- files.map((a,i)=>'<figure class="art"><a href="'+esc(a.archivo)+'" target="_blank" rel="noopener"><img src="'+esc(a.archivo)+'" alt="'+esc(a.contenido||r.descripción)+(i?' · vista complementaria '+i:'')+'"></a><figcaption>'+esc(a.contenido||(i?'Vista complementaria '+i:'Ejemplar publicado'))+' · '+esc(a.ancho_px)+' × '+esc(a.alto_px)+' px · <a href="'+esc(a.archivo)+'" target="_blank" rel="noopener">Abrir a resolución original</a></figcaption></figure>').join('')+
+ files.map((a,i)=>'<figure class="art"><button class="open-lens" data-lens="'+esc(r.id)+'" data-view="'+i+'" aria-label="Ampliar figura"><img src="'+esc(a.archivo)+'" alt="'+esc(a.contenido||r.descripción)+(i?' · vista complementaria '+i:'')+'"><span>'+AtlasTouch.icon('expand')+' Ampliar</span></button><figcaption>'+esc(a.contenido||(i?'Vista complementaria '+i:'Ejemplar publicado'))+' · '+esc(a.ancho_px)+' × '+esc(a.alto_px)+' px · <a href="'+esc(a.archivo)+'" download>Descargar original</a></figcaption></figure>').join('')+
  table([['Fuente',src(r.fuente,r.página)],['Figura o lámina',esc(r.figura)],['Escala',esc(r.escala)],['Procedencia',esc(r.procedencia)],['Crédito',esc(r.crédito)],['Derechos',esc(r.derechos)],['Nota',esc(r.nota)]])+
  '<div class="rowlinks">'+chips([...new Set([...(r.denominaciones||[]),...types.filter(t=>t.imágenes_extraídas.includes(r.id)).map(t=>t.id)])],T,'ficha','denominación')+'</div>'+
  extra(r,['id','archivo','archivos_complementarios','denominaciones','fuente','página','figura','escala','procedencia','crédito','derechos','nota','descripción']);
@@ -104,24 +104,56 @@ function method(){
  '<section><h3>Reutilizar y citar</h3><p>Los identificadores enlazan las fichas, imágenes, cronologías y fuentes. Para citar una figura, conserva autor, obra, página, figura, procedencia y escala. Cada registro indica las condiciones conocidas de reproducción.</p><a class="btn" download="Atlas_El_Tajin_corpus.json" href="corpus.json">Descargar datos del corpus</a></section></div>';
 }
 const views={ficha:[T,typePage],tipo:[L,liraPage],imagen:[I,imagePage],fuente:[F,sourcePage],fecha:[D,r=>link('cronologia','Volver a la línea del tiempo','back')+intro('Evidencia cronológica',r.fase,'')+datePanel(r,true)]};
-let current='inicio';
-function render(move=true){
- const [route,id]=(location.hash.slice(1)||'inicio').split('/');current=route; if(route==='catalogo'&&id==='sin-fecha'){Object.assign(state.catalogo,{q:'',range:'todo',status:'todo',group:'todo',dating:'no'})}
- document.querySelector('#portada').hidden=route!=='inicio';
- const info=views[route], record=info?.[0][id];
- let body=route==='inicio'||route==='cronologia'||route==='coleccion'?Recorrido.html():state[route]?listPage(route):route==='metodo'?method():record?info[1](record):intro('Consulta','Ficha no encontrada','Revisa el identificador o vuelve al catálogo.')+link('catalogo','Abrir catálogo');
- app.innerHTML='<section class="page '+(info?'detail':'')+'">'+body+'</section>';
- Recorrido.chrome();if(route==='inicio'||route==='cronologia'||route==='coleccion')Recorrido.mount();else Recorrido.leave();
- if(state[route])updateResults(route);
- const group=({inicio:'cronologia',coleccion:'catalogo',fecha:'cronologia',ficha:'catalogo',tipo:'catalogo',lira:'catalogo',imagen:'imagenes',fuente:'fuentes'})[route]||route;
- document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+group)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- document.title=route==='inicio'?title:(record?.denominación||record?.descripción||record?.nombre||record?.título||app.querySelector('h2')?.textContent||'Ficha')+' · '+title;
- if(move){window.scrollTo(0,0);document.querySelector('main').focus({preventScroll:true})}
- if(route==='coleccion'){requestAnimationFrame(()=>{const wall=document.querySelector('#wall');wall?.scrollIntoView({block:'start'});wall?.focus({preventScroll:true})})}
+let current='inicio',lastRoute='',trail=[],returnFocus=null;
+const scrollPositions=new Map();
+function render(move=true,rebuild=false){
+ const key=location.hash.slice(1)||'inicio', [route,id]=key.split('/');
+ const base=['inicio','cronologia','contenido'].includes(route), tr=Recorrido.tr;
+ const oldPanel=app.querySelector('.viewer-panel');
+ if(oldPanel?.open)scrollPositions.set(lastRoute,oldPanel.querySelector('.panel-scroll').scrollTop);
+ const horizontal=app.querySelector('.map-scroll')?.scrollLeft||0;
+ if(!oldPanel||rebuild){
+  Recorrido.leave();app.innerHTML=Recorrido.html();Recorrido.mount();
+  app.querySelector('.map-scroll').scrollLeft=horizontal;
+ }
+ Recorrido.chrome();current=route;
+ const panel=app.querySelector('.viewer-panel'), module=app.querySelector('#module-page'), wall=app.querySelector('#wall');
+ const opened=panel.open;
+ if(key!==lastRoute)app.querySelectorAll('.image-room[open],.specimen-dialog[open]').forEach(d=>d.close());
+ const titles={coleccion:tr('Colección','Collection'),catalogo:tr('Inventario histórico','Historical inventory'),lira:'Lira López · 2018',imagenes:tr('Banco de imágenes','Image bank'),fuentes:tr('Bibliografía','Bibliography'),metodo:tr('Método','Method'),guia:tr('Guía del visualizador','Viewer guide'),ficha:tr('Ficha cerámica','Ceramic record'),tipo:tr('Ficha tipológica','Type record'),imagen:tr('Figura documentada','Documented figure'),fuente:tr('Fuente documental','Documentary source'),fecha:tr('Evidencia cronológica','Dating evidence')};
+ const active=({inicio:'cronologia',contenido:'cronologia',catalogo:'coleccion',fecha:'cronologia',ficha:'coleccion',tipo:'coleccion',lira:'coleccion',imagen:'imagenes',fuente:'fuentes'})[route]||route;
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(base){
+  if(opened){panel.close();if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true})}
+  trail=[];scrollPositions.clear();document.title=title;
+ }else{
+  if(!opened&&!rebuild)returnFocus=document.activeElement;
+  if(route==='catalogo'&&id==='sin-fecha'&&key!==lastRoute)Object.assign(state.catalogo,{q:'',range:'todo',status:'todo',group:'todo',dating:'no'});
+  const at=trail.indexOf(key);if(at>=0)trail.length=at+1;else trail.push(key);
+  wall.hidden=route!=='coleccion';module.hidden=!wall.hidden;
+  const info=views[route],record=info?.[0][id];
+  module.classList.toggle('detail',!!info);
+  if(route==='guia'){
+   module.innerHTML=[...app.querySelectorAll('#map-area>.map-guide')].map(el=>el.outerHTML).join('')+link('metodo',tr('Método, créditos y datos','Method, credits and data'),'btn');
+   module.querySelectorAll('.map-guide').forEach(el=>el.open=true);
+  }else module.innerHTML=state[route]?listPage(route):route==='metodo'?method():record?info[1](record):route==='coleccion'?'':intro('Consulta','Ficha no encontrada','')+link('coleccion','Abrir colección');
+  if(state[route])updateResults(route);
+  panel.querySelector('#panel-title').textContent=titles[route]||title;
+  panel.querySelector('[data-panel-back]').hidden=trail.length<2;
+  if(!opened)panel.showModal();
+  if(move||!opened){panel.querySelector('[data-panel-close]').focus({preventScroll:true});panel.querySelector('.panel-scroll').scrollTop=scrollPositions.get(key)||0}
+  document.title=(record?.denominación||record?.descripción||record?.nombre||record?.título||titles[route]||'Atlas')+' · '+title;
+ }
+ lastRoute=key;
 }
+app.addEventListener('cancel',e=>{if(e.target.matches('.viewer-panel')){e.preventDefault();location.hash='cronologia'}},true);
+app.addEventListener('click',e=>{
+ if(e.target.closest('[data-panel-close]')||e.target.matches('.viewer-panel'))location.hash='cronologia';
+ if(e.target.closest('[data-panel-back]'))location.hash=trail.at(-2)||'cronologia';
+});
 app.addEventListener('click',e=>{
  const el=e.target.closest('button');if(!el)return;
- if(el.hasAttribute('data-clear')){for(const k of Object.keys(state[current]))state[current][k]=k==='q'?'':'todo';render(false);app.querySelector('input').focus({preventScroll:true})}
+ if(el.hasAttribute('data-clear')){for(const k of Object.keys(state[current]))state[current][k]=k==='q'?'':'todo';render(false);app.querySelector('#module-page input')?.focus({preventScroll:true})}
 });
 function filter(e){const k=e.target.dataset.field;if(k&&state[current]){state[current][k]=e.target.value;updateResults(current)}}
 app.addEventListener('input',filter);app.addEventListener('change',filter);
