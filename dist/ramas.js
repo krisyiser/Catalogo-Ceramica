@@ -118,6 +118,10 @@ function ContinuousTimeline(root, options){
   l.node=nodes[i];
  });
  clusters.filter(c=>c.interval).forEach(c=>{c.bracket=path(svg,'interval-bracket');c.bracket.style.setProperty('--ink',eras[c.period].c)});
+ const drawGrains=branchParticles(sc,[
+  ...leaves.map(record=>({record,path:record.stem,color:eras[record.c.period].c})),
+  ...registers.map(record=>({record,path:record.node.querySelector('.archive-sprout path'),color:'#ddc393'}))
+ ],reduce,signal);
  let scale=camera.scale,animation=0,scrollFrame=0,coasting=false,branchEntrance=1;
  let lastWidth=0,lastHeight=0,pointers=new Map(),pinch=null,drag=null,blockClick=false;
  const min=.75,max=4;
@@ -203,6 +207,7 @@ function ContinuousTimeline(root, options){
    barSource.textContent=' · '+(entry+1)+' / '+undated.length;
   }
   slider.setAttribute('aria-valuetext',atInventory?inventoryTag+' · '+undated[entry].denominación:noun(eras[i]));
+  drawGrains();
  }
  const hint=map.querySelector('.river-hint'),staticHint=hint.textContent;
  function motionPreference(){

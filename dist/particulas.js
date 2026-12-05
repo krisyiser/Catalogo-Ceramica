@@ -1,5 +1,114 @@
 'use strict';
 
+// Scroll position alone controls the journey of every grain, including its return.
+function branchParticles(sc,branches,reduced,signal){
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ if(!ctx)return ()=>{};
+ canvas.className='branch-grains';
+ canvas.setAttribute('aria-hidden','true');
+ sc.append(canvas);
+ const entries=branches.map(({record,path,color})=>({
+  record,path,color,img:record.node.querySelector('img'),curve:null,points:[],tiles:null
+ }));
+ const clamp=v=>Math.max(0,Math.min(1,v));
+ const smooth=v=>v*v*(3-2*v);
+ let frame=0;
+
+ function makeTiles(img){
+  const aspect=img?img.naturalWidth/img.naturalHeight:1;
+  const cols=img?Math.max(3,Math.min(20,Math.round(12*Math.sqrt(aspect)))):5;
+  const rows=img?Math.max(3,Math.min(20,Math.round(12/Math.sqrt(aspect)))):3;
+  const tiles=[];
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const index=j*cols+i;
+   // Interleave the rows so adjacent fragments arrive at different moments.
+   const seed=((index+.5)*.61803398875)%1;
+   tiles.push({u:i/cols,v:j/rows,w:1/cols,h:1/rows,seed,
+    spread:Math.sin((index+1)*78.233),gold:index%9===0});
+  }
+  return tiles;
+ }
+
+ function drawEntry(entry,bounds){
+  const {record,path,color,img}=entry,p=record.progress;
+  const active=p>0 && p<1 && (!img || (img.complete&&img.naturalWidth>0));
+  if(!active){record.node.style.removeProperty('--grain-photo');return}
+  const curve=path.getAttribute('d');
+  if(entry.curve!==curve){
+   const length=path.getTotalLength();
+   entry.points=Array.from({length:33},(_,i)=>path.getPointAtLength(length*i/32));
+   entry.curve=curve;
+  }
+  const m=path.getScreenCTM();
+  if(!m)return;
+  const points=entry.points,ox=m.e-bounds.left,oy=m.f-bounds.top;
+  const tip=points[32],tipX=m.a*tip.x+m.c*tip.y+ox,tipY=m.b*tip.x+m.d*tip.y+oy;
+  entry.tiles??=makeTiles(img);
+  let x=tipX,y=tipY,w=0,h=0;
+  if(img){
+   const box=img.getBoundingClientRect();
+   const fit=Math.min(box.width/img.naturalWidth,box.height/img.naturalHeight);
+   w=img.naturalWidth*fit;h=img.naturalHeight*fit;
+   x=box.left-bounds.left+(box.width-w)/2;y=box.top-bounds.top+(box.height-h)/2;
+  }
+  const photo=smooth(clamp((p-.90)/.09));
+  record.node.style.setProperty('--grain-photo',photo);
+  for(const tile of entry.tiles){
+   const born=.40*tile.seed,atTip=.49+.19*tile.seed,land=.73+.17*tile.seed;
+   if(p<=born)continue;
+   const travel=clamp((p-born)/(atTip-born));
+   const sample=travel*32,k=Math.min(31,Math.floor(sample)),f=sample-k;
+   const a=points[k],b=points[k+1];
+   const px=a.x+(b.x-a.x)*f,py=a.y+(b.y-a.y)*f;
+   const scatter=tile.spread*Math.sin(travel*Math.PI);
+   const fan=smooth(clamp((p-atTip)/(land-atTip)));
+   const gx=(m.a*px+m.c*py+ox+scatter*2.8)*(1-fan)+(x+(tile.u+tile.w/2)*w)*fan;
+   const gy=(m.b*px+m.d*py+oy+scatter*1.8)*(1-fan)+(y+(tile.v+tile.h/2)*h)*fan;
+   const light=(1-fan)*clamp((p-born)*18);
+   if(light>.015){
+    const size=(tile.gold?2.9:1.55)+.55*tile.seed;
+    if(tile.gold&&travel>0&&travel<1){
+     const tail=points[Math.max(0,k-2)];
+     ctx.strokeStyle=color;ctx.lineWidth=1.25;ctx.globalAlpha=light*.54;
+     ctx.beginPath();ctx.moveTo(m.a*tail.x+m.c*tail.y+ox,m.b*tail.x+m.d*tail.y+oy);
+     ctx.lineTo(gx,gy);ctx.stroke();
+    }
+    ctx.globalAlpha=light*(tile.gold ? .96 : .65);
+    ctx.fillStyle=tile.gold?'#fff1c3':color;
+    ctx.fillRect(gx-size/2,gy-size/2,size,size);
+   }
+   if(!img||fan<=0||photo>=1)continue;
+   const dw=Math.max(1,w*tile.w*fan),dh=Math.max(1,h*tile.h*fan);
+   ctx.globalAlpha=fan*(1-photo);
+   ctx.drawImage(img,tile.u*img.naturalWidth,tile.v*img.naturalHeight,
+    tile.w*img.naturalWidth,tile.h*img.naturalHeight,gx-dw/2,gy-dh/2,dw+.16,dh+.16);
+  }
+ }
+ function draw(){
+  frame=0;
+  const width=sc.clientWidth,height=sc.clientHeight;
+  const dpr=Math.min(devicePixelRatio||1,1.5);
+  if(!width||!height)return;
+  if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){
+   canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+   Object.assign(canvas.style,{width:width+'px',height:height+'px',marginTop:-height+'px'});
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  ctx.clearRect(0,0,width,height);
+  if(reduced.matches){
+   for(const {record} of entries)record.node.style.removeProperty('--grain-photo');
+   return;
+  }
+  const bounds=canvas.getBoundingClientRect();
+  for(const entry of entries)drawEntry(entry,bounds);
+  ctx.globalAlpha=1;
+ }
+ function schedule(){if(!frame&&!signal.aborted)frame=requestAnimationFrame(draw)}
+ sc.addEventListener('load',schedule,{capture:true,signal});
+ signal.addEventListener('abort',()=>{cancelAnimationFrame(frame);canvas.remove()},{once:true});
+ return schedule;
+}
+
 // The destination of each grain is sampled from the actual visible period bands.
 function formTimeline(sc, segments, colors, reduced, signal, revealBranches){
  const bounds=sc.getBoundingClientRect(),width=sc.clientWidth,height=sc.clientHeight;

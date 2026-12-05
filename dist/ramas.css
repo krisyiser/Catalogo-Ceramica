@@ -172,4 +172,6 @@
 }
 
 .rail-dust {position:absolute;top:0;z-index:4;pointer-events:none;}
+.branch-grains {position:sticky;left:0;display:block;z-index:4;pointer-events:none;width:0;height:0;}
+.river-leaf .twig-art img, .register-row .archive-print img {opacity:var(--grain-photo,1);}
 .empty-era {opacity:var(--branch-entrance,1);}
