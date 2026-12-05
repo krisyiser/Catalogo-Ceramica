@@ -46,17 +46,65 @@ function ContinuousTimeline(root, options){
   return '<button class="river-leaf '+(side<0?'upper':'lower')+'" '+target+' data-entries="'+entries.map(t=>t.id).join(' ')+'" data-origin="'+c.r.id+'" data-image="'+(image?.id||'')+'" aria-haspopup="dialog" style="--ink:'+eras[c.period].c+'"><span class="twig-art">'+art(image)+'</span><span class="twig-caption"><strong>'+caption+'</strong><small>'+esc(tag)+'</small></span></button>';
  }).join('');
  const segmentHTML=eras.map((e,i)=>'<div class="epoch" style="--ink:'+e.c+'"><button class="epoch-name" data-era="'+i+'"><span><b>'+esc(noun(e))+'</b><small>'+span(e.a,e.b)+'</small></span></button><div class="subscale">'+e.subs.map(s=>'<span style="left:'+100*(s.a-e.a)/(e.b-e.a)+'%;width:'+100*(s.b-s.a)/(e.b-e.a)+'%"><b>'+esc(noun(s))+'</b></span>').join('')+'</div><div class="phase-scale">'+e.subs.flatMap(s=>s.phases.map(f=>{const [a,b]=phaseRanges[f]||[s.a,s.b];return '<span style="left:'+100*(a-e.a)/(e.b-e.a)+'%;width:'+100*(b-a)/(e.b-e.a)+'%"><b>'+esc(f)+'</b></span>'})).join('')+'</div></div>').join('');
- const neutral=undated.map(t=>'<button data-object="'+t.id+'" aria-haspopup="dialog"><span class="register-art">'+art(figureFor(t))+'</span><span>'+name(t)+'</span></button>').join('');
+ const neutral=undated.map(t=>{
+  const image=figureFor(t);
+  return '<button type="button" data-object="'+t.id+'" aria-haspopup="dialog"><span class="archive-leaf"><span class="archive-print'+(image?'':' pending')+'">'+art(image)+'</span><span class="archive-name">'+name(t)+'</span></span></button>';
+ }).join('');
+ const inventory='<section class="register" aria-labelledby="inventory-title"><div class="register-root"><div class="register-label">'+markup('Inventario','Inventory')+' · A–Z</div><h2 id="inventory-title">'+markup('Sin fecha documentada','Without documented dates')+'</h2><span class="register-count">'+undated.length+' '+markup('denominaciones','entries')+'</span></div><div class="register-scroll" tabindex="0" role="region" aria-labelledby="inventory-title">'+neutral+'</div></section>';
  map.innerHTML='<section class="time-map river"><div class="view-heading"><div class="place-label">VERACRUZ · MÉXICO</div><h1>El Tajín <em>'+markup('en el tiempo','through time')+'</em></h1></div>'+
  '<div class="river-bar"><div><b>'+markup('Periodos de El Tajín','Periods of El Tajín')+'</b><span> · Pascual Soto, 2013</span></div><div class="zoom"><button data-scale="-1" aria-label="'+markup('Alejar','Zoom out')+'">−</button><output>1×</output><button data-scale="1" aria-label="'+markup('Acercar','Zoom in')+'">+</button></div></div>'+
  '<div class="river-hint">'+markup('Desliza para seguir las ramas. Separa dos dedos para descubrir las fases.','Swipe along the branches. Spread two fingers to reveal the phases.')+'</div>'+
  '<div class="map-scroll river-scroll" tabindex="0" role="region" aria-label="'+markup('Línea del tiempo interactiva','Interactive timeline')+'"><div class="river-world"><svg class="river-lines" aria-hidden="true"></svg>'+segmentHTML+leafHTML+'<p class="empty-era">'+markup('Sin ejemplares fechados en este periodo','No dated specimens for this period')+'</p></div></div>'+
  '<div class="river-nav"><select aria-label="'+markup('Ir a un periodo','Go to period')+'">'+eras.map((e,i)=>'<option value="'+i+'">'+esc(noun(e))+'</option>').join('')+'</select><input type="range" min="0" max="1000" step="1" aria-label="'+markup('Desplazar la línea del tiempo','Pan the timeline')+'"><span class="extent">'+markup('1520 d. C.','1520 CE')+'</span></div>'+
- '<details class="register"><summary><span><i></i>'+markup('Sin fecha documentada','Without documented dates')+'</span><b>'+undated.length+' / '+types.length+'</b></summary><p>'+markup('Inventario en orden alfabético. Cada nombre abre su evidencia.','Alphabetical inventory. Each name opens its evidence.')+'</p><div class="register-scroll" tabindex="0">'+neutral+'</div></details></section>'+guide;
+ inventory+'</section>'+guide;
  const sc=map.querySelector('.river-scroll'),world=sc.firstElementChild, svg=world.querySelector('svg');
  const readout=map.querySelector('.zoom output'),slider=map.querySelector('input[type=range]'),select=map.querySelector('.river-nav select');
  const zoomButtons=map.querySelectorAll('[data-scale]');
  const segments=[...world.querySelectorAll('.epoch')],nodes=[...world.querySelectorAll('.river-leaf')];
+ const inventoryTrack=map.querySelector('.register-scroll');
+ const inventoryItems=[...inventoryTrack.children];
+ const revealInventory=new IntersectionObserver(changes=>{
+  for(const {target,intersectionRatio} of changes)target.classList.toggle('in-view',intersectionRatio>.16);
+ },{root:inventoryTrack,threshold:[0,.16,.2,1]});
+ inventoryItems.forEach(item=>revealInventory.observe(item));
+ signal.addEventListener('abort',()=>revealInventory.disconnect(),{once:true});
+ let mousePan=null,ignoreMouseClick=false;
+ inventoryTrack.addEventListener('dragstart',event=>event.preventDefault(),on);
+ inventoryTrack.addEventListener('pointerdown',event=>{
+  if(event.pointerType==='mouse'&&event.button===0){mousePan={x:event.clientX,left:inventoryTrack.scrollLeft};ignoreMouseClick=false}
+ },on);
+ inventoryTrack.addEventListener('pointermove',event=>{
+  if(!mousePan||event.pointerType!=='mouse')return;
+  const dx=event.clientX-mousePan.x;
+  if(Math.abs(dx)<5&&!ignoreMouseClick)return;
+  if(!ignoreMouseClick){inventoryTrack.setPointerCapture(event.pointerId);inventoryTrack.classList.add('is-panning');ignoreMouseClick=true}
+  inventoryTrack.scrollLeft=mousePan.left-dx;
+ },on);
+ function finishPan(){mousePan=null;inventoryTrack.classList.remove('is-panning')}
+ inventoryTrack.addEventListener('pointerup',finishPan,on);
+ inventoryTrack.addEventListener('pointercancel',finishPan,on);
+ inventoryTrack.addEventListener('pointerleave',event=>{if(!inventoryTrack.hasPointerCapture(event.pointerId))finishPan()},on);
+ inventoryTrack.addEventListener('click',event=>{
+  if(ignoreMouseClick&&event.detail){ignoreMouseClick=false;event.preventDefault();event.stopImmediatePropagation()}
+ },{...on,capture:true});
+ inventoryTrack.addEventListener('wheel',event=>{
+  if(event.ctrlKey||event.metaKey||Math.abs(event.deltaX)>=Math.abs(event.deltaY))return;
+  const before=inventoryTrack.scrollLeft;
+  inventoryTrack.scrollLeft+=event.deltaY*(event.deltaMode===1?16:1);
+  if(inventoryTrack.scrollLeft!==before)event.preventDefault();
+ },{...on,passive:false});
+ inventoryTrack.addEventListener('keydown',event=>{
+  if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;
+  event.preventDefault();
+  const index=inventoryItems.indexOf(document.activeElement);
+  const first=Math.floor(inventoryTrack.scrollLeft/inventoryItems[0].offsetWidth);
+  const cursor=index<0?first:index;
+  const next=event.key==='End'?inventoryItems.length-1:event.key==='Home'?0:bound(cursor+(event.key==='ArrowRight'?1:-1),0,inventoryItems.length-1);
+  inventoryItems[next].focus({preventScroll:true});
+  const item=inventoryItems[next],x=item.offsetLeft,w=inventoryTrack.clientWidth;
+  const left=bound(inventoryTrack.scrollLeft,x+item.offsetWidth-w,x);
+  inventoryTrack.scrollTo({left,behavior:reduce.matches?'instant':'smooth'});
+ },on);
  const ns='http://www.w3.org/2000/svg';
  function path(parent,cls){const el=document.createElementNS(ns,'path');el.setAttribute('class',cls);parent.append(el);return el}
  leaves.forEach((l,i)=>{
