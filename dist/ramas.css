@@ -6,7 +6,7 @@
 .viewer-body .river-scroll{position:relative;flex:1 0 285px;min-height:285px;max-height:780px;width:100%;margin:0;overflow-x:auto;overflow-y:hidden;touch-action:none;scroll-behavior:auto;overscroll-behavior:contain;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .river-scroll::-webkit-scrollbar{display:none}.river-scroll.dragging,.river-scroll.dragging *{cursor:grabbing}
 .river-world{height:100%;position:relative;isolation:isolate}.river-lines{position:absolute;inset:0 auto 0 0;width:var(--axis-end);height:100%;overflow:hidden;pointer-events:none;z-index:1}
-.river-lines path{fill:none;stroke-linejoin:round;stroke-linecap:round}.stem{stroke:var(--ink);stroke-width:2}.stem.relative{stroke-dasharray:2 3;stroke-width:2.5}.stroke-reveal{stroke:white;stroke-width:9;stroke-dasharray:100 100}.interval-bracket{stroke:var(--ink);stroke-width:1.4;opacity:.72}
+.river-lines path{fill:none;stroke-linejoin:round;stroke-linecap:round}.stem{stroke:var(--ink);stroke-width:2}.stem.relative{stroke-dasharray:2 3;stroke-width:2.5}.stroke-reveal{stroke:white;stroke-width:9;stroke-dasharray:100 100}.interval-bracket{stroke:var(--ink);stroke-width:1.4;opacity:calc(.72 * var(--branch-entrance,1))}
 .epoch{position:absolute;top:var(--rail-top);height:var(--rail-size);display:flex;flex-direction:column;background:linear-gradient(180deg,#ffffff30,transparent 42%,#101c292d),var(--ink);border-top:1px solid #fff9;box-shadow:0 3px color-mix(in srgb,var(--ink),#172736 35%),0 10px 15px -8px #031320;z-index:2;color:#142b37}
 .epoch:before{content:"";position:absolute;left:0;inset-block:0;border-left:1px solid #1b38474d;pointer-events:none}.epoch-name{height:45px;min-height:45px;border:0;border-radius:0;display:block;text-align:left;background:transparent;color:inherit;padding:0;touch-action:none}
 .epoch-name>span{position:sticky;left:0;display:inline-flex;gap:10px;align-items:baseline;padding:0 14px;max-width:100%;white-space:nowrap}.epoch-name b{font:400 clamp(1.55rem,2.6vw,2.45rem)/1 Instrument,Georgia,serif}.epoch-name small{font-size:.78rem;font-weight:680}.epoch-name:focus-visible{outline-offset:-3px}
@@ -170,3 +170,6 @@
   .register-row {--sprout-height:16px;}
   .archive-name {font-size:.85rem;}
 }
+
+.rail-dust {position:absolute;top:0;z-index:4;pointer-events:none;}
+.empty-era {opacity:var(--branch-entrance,1);}

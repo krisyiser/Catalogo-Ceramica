@@ -118,7 +118,7 @@ function ContinuousTimeline(root, options){
   l.node=nodes[i];
  });
  clusters.filter(c=>c.interval).forEach(c=>{c.bracket=path(svg,'interval-bracket');c.bracket.style.setProperty('--ink',eras[c.period].c)});
- let scale=camera.scale,animation=0,scrollFrame=0,coasting=false;
+ let scale=camera.scale,animation=0,scrollFrame=0,coasting=false,branchEntrance=1;
  let lastWidth=0,lastHeight=0,pointers=new Map(),pinch=null,drag=null,blockClick=false;
  const min=.75,max=4;
  const center=()=>positionAt(sc.scrollLeft+sc.clientWidth/2,scale);
@@ -167,7 +167,7 @@ function ContinuousTimeline(root, options){
    // The same camera position always produces the same frame, even mid-gesture.
    const depth=Math.min(l.x-left,right-l.x);
    const reach=Math.min(width*.43,205,l.x,screenX(eras.length,scale)-l.x);
-   const progress=reduce.matches?1:ratio(l.side<0?0:9,reach,depth);
+   const progress=reduce.matches?1:ratio(l.side<0?0:9,reach,depth)*branchEntrance;
    if(progress===l.progress)return;
    l.progress=progress;
    const stem=ratio(0,.55,progress);
@@ -225,17 +225,27 @@ function ContinuousTimeline(root, options){
  function stopMotion(){cancelAnimationFrame(animation);animation=0;coasting=false}
  function centerNearest(){
   const half=sc.clientWidth/2,middle=sc.scrollLeft+half;
-  let offset=null;
-  function consider(x){
+  let offset=null,nearest;
+  function consider(x,node){
    const dx=x-middle;
-   if(Math.abs(dx)<=half && (offset===null||Math.abs(dx)<Math.abs(offset)))offset=dx;
+   if(Math.abs(dx)<=half && (offset===null||Math.abs(dx)<Math.abs(offset))){offset=dx;nearest=node}
   }
-  leaves.forEach(l=>consider(l.x));
-  registers.forEach(r=>consider(screenX(r.position,scale)));
-  if(offset===null||Math.abs(offset)<.5)return;
+  leaves.forEach(l=>consider(l.x,l.node));
+  registers.forEach(r=>consider(screenX(r.position,scale),r.node));
+  if(!nearest)return;
+  function lightRim(){
+   if(reduce.matches)return;
+   const frame=nearest.querySelector('.twig-art,.archive-print');
+   frame.animate([
+    {outline:'1px solid transparent',outlineOffset:'1px'},
+    {outline:'2px solid #ffdaa4',outlineOffset:'3px',offset:.30},
+    {outline:'1px solid transparent',outlineOffset:'9px'}
+   ],{duration:580,easing:'ease-out'});
+  }
+  if(Math.abs(offset)<.5){lightRim();return}
   const goal=bound(sc.scrollLeft+offset,0,sc.scrollWidth-sc.clientWidth);
   if(reduce.matches){sc.scrollLeft=goal;paint();return}
-  animate(scale,goal,bound(180+Math.abs(offset)*.55,180,340));
+  animate(scale,goal,bound(180+Math.abs(offset)*.55,180,340),lightRim);
  }
  function coast(speed){
   if(reduce.matches||Math.abs(speed)<.35){centerNearest();return}
@@ -257,12 +267,12 @@ function ContinuousTimeline(root, options){
   samples.push({x,time});
   while(samples.length>1&&samples[0].time<time-110)samples.shift();
  }
- function animate(toScale,toLeft,duration=480){
+ function animate(toScale,toLeft,duration=480,onFinish){
   stopMotion();const oldScale=scale,oldLeft=sc.scrollLeft,start=performance.now();
   function frame(now){const t=reduce.matches?1:bound((now-start)/duration,0,1),ease=t*t*(3-2*t);
    if(toScale!==oldScale){scale=oldScale+(toScale-oldScale)*ease;layout()}
    sc.scrollLeft=oldLeft+(toLeft-oldLeft)*ease;paint();
-   if(t<1)animation=requestAnimationFrame(frame);else animation=0;
+   if(t<1)animation=requestAnimationFrame(frame);else{animation=0;onFinish?.()}
   }
   animation=requestAnimationFrame(frame);
  }
@@ -333,5 +343,16 @@ function ContinuousTimeline(root, options){
   const position=camera.position;lastWidth=sc.clientWidth;lastHeight=sc.clientHeight;stopMotion();measureLabels();layout();sc.scrollLeft=screenX(position,scale)-lastWidth/2;paint();
  });
  const initial=camera.position;lastWidth=sc.clientWidth;lastHeight=sc.clientHeight;measureLabels();layout();sc.scrollLeft=screenX(initial,scale)-sc.clientWidth/2;motionPreference();observer.observe(sc);
+ if(!camera.introSeen){
+  camera.introSeen=true;
+  if(['','#inicio','#contenido','#cronologia'].includes(location.hash)){
+   formTimeline(sc,segments,eras.map(e=>e.c),reduce,signal,value=>{
+    if(value===branchEntrance)return;
+    branchEntrance=value;
+    world.style.setProperty('--branch-entrance',value);
+    paint();
+   });
+  }
+ }
  signal.addEventListener('abort',()=>{observer.disconnect();stopMotion();cancelAnimationFrame(scrollFrame)},{once:true});
 }
