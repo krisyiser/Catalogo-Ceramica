@@ -4,6 +4,15 @@ function ContinuousTimeline(root, options){
  const map=root.querySelector('#map-area'), on={signal};
  const bound=(n,min,max)=>Math.min(max,Math.max(min,n));
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const ratio=(a,b,s)=>bound((s-a)/(b-a),0,1);
+ function unfoldPrint(node,progress){
+  const fold=ratio(.55,1,progress);
+  const open=fold*fold*(3-2*fold);
+  node.style.setProperty('--unfold',open);
+  node.style.setProperty('--caption',ratio(.72,.98,progress));
+  node.style.pointerEvents=open>.2?'auto':'none';
+  return open;
+ }
  const undated=types.filter(t=>!recordsFor(t).length).sort((a,b)=>a.denominación.localeCompare(b.denominación,'es'));
  const name=t=>esc(t.denominación);
  const markup=(msg,eng)=>esc(tr(msg,eng));
@@ -46,9 +55,10 @@ function ContinuousTimeline(root, options){
   return '<button class="river-leaf '+(side<0?'upper':'lower')+'" '+target+' data-entries="'+entries.map(t=>t.id).join(' ')+'" data-origin="'+c.r.id+'" data-image="'+(image?.id||'')+'" aria-haspopup="dialog" style="--ink:'+eras[c.period].c+'"><span class="twig-art">'+art(image)+'</span><span class="twig-caption"><strong>'+caption+'</strong><small>'+esc(tag)+'</small></span></button>';
  }).join('');
  const segmentHTML=eras.map((e,i)=>'<div class="epoch" style="--ink:'+e.c+'"><button class="epoch-name" data-era="'+i+'"><span><b>'+esc(noun(e))+'</b><small>'+span(e.a,e.b)+'</small></span></button><div class="subscale">'+e.subs.map(s=>'<span style="left:'+100*(s.a-e.a)/(e.b-e.a)+'%;width:'+100*(s.b-s.a)/(e.b-e.a)+'%"><b>'+esc(noun(s))+'</b></span>').join('')+'</div><div class="phase-scale">'+e.subs.flatMap(s=>s.phases.map(f=>{const [a,b]=phaseRanges[f]||[s.a,s.b];return '<span style="left:'+100*(a-e.a)/(e.b-e.a)+'%;width:'+100*(b-a)/(e.b-e.a)+'%"><b>'+esc(f)+'</b></span>'})).join('')+'</div></div>').join('');
+ const sprout='<svg class="archive-sprout" viewBox="0 0 32 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 0 C20 0 32 9 32 24"/></svg>';
  const neutral=undated.map(t=>{
   const image=figureFor(t);
-  return '<button type="button" data-object="'+t.id+'" aria-haspopup="dialog"><span class="archive-leaf"><span class="archive-print'+(image?'':' pending')+'">'+art(image)+'</span><span class="archive-name">'+name(t)+'</span></span></button>';
+  return '<button type="button" data-object="'+t.id+'" aria-haspopup="dialog"><span class="archive-leaf"><span class="archive-mount">'+sprout+'<span class="archive-print'+(image?'':' pending')+'">'+art(image)+'</span></span><span class="archive-name">'+name(t)+'</span></span></button>';
  }).join('');
  const inventory='<section class="register" aria-labelledby="inventory-title"><div class="register-root"><div class="register-label">'+markup('Inventario','Inventory')+' · A–Z</div><h2 id="inventory-title">'+markup('Sin fecha documentada','Without documented dates')+'</h2><span class="register-count">'+undated.length+' '+markup('denominaciones','entries')+'</span></div><div class="register-scroll" tabindex="0" role="region" aria-labelledby="inventory-title">'+neutral+'</div></section>';
  map.innerHTML='<section class="time-map river"><div class="view-heading"><div class="place-label">VERACRUZ · MÉXICO</div><h1>El Tajín <em>'+markup('en el tiempo','through time')+'</em></h1></div>'+
@@ -63,11 +73,41 @@ function ContinuousTimeline(root, options){
  const segments=[...world.querySelectorAll('.epoch')],nodes=[...world.querySelectorAll('.river-leaf')];
  const inventoryTrack=map.querySelector('.register-scroll');
  const inventoryItems=[...inventoryTrack.children];
- const revealInventory=new IntersectionObserver(changes=>{
-  for(const {target,intersectionRatio} of changes)target.classList.toggle('in-view',intersectionRatio>.16);
- },{root:inventoryTrack,threshold:[0,.16,.2,1]});
- inventoryItems.forEach(item=>revealInventory.observe(item));
- signal.addEventListener('abort',()=>revealInventory.disconnect(),{once:true});
+ const mounts=inventoryItems.map(node=>({node,mount:node.querySelector('.archive-mount')}));
+ function paintInventory(){
+  const width=inventoryTrack.clientWidth,left=inventoryTrack.scrollLeft,end=inventoryTrack.scrollWidth;
+  if(!width)return;
+  for(const entry of mounts){
+   const x=entry.center-left;
+   const reach=Math.min(width*.40,170,entry.center,end-entry.center);
+   const progress=reduce.matches?1:ratio(0,Math.max(1,reach),Math.min(x,width-x));
+   if(progress===entry.progress)continue;
+   entry.progress=progress;
+   entry.node.style.setProperty('--stem',ratio(0,.55,progress));
+   unfoldPrint(entry.node,progress);
+  }
+ }
+ function measureInventory(){
+  const origin=inventoryTrack.getBoundingClientRect().left-inventoryTrack.scrollLeft;
+  for(const entry of mounts){
+   const rect=entry.mount.getBoundingClientRect();
+   entry.center=rect.left+rect.width/2-origin;
+  }
+  paintInventory();
+ }
+ const inventoryResize=new ResizeObserver(measureInventory);
+ inventoryResize.observe(inventoryTrack);
+ measureInventory();
+ inventoryTrack.addEventListener('scroll',paintInventory,{...on,passive:true});
+ reduce.addEventListener('change',paintInventory,on);
+ signal.addEventListener('abort',()=>inventoryResize.disconnect(),{once:true});
+ inventoryTrack.addEventListener('focusin',event=>{
+  const entry=mounts[inventoryItems.indexOf(event.target)];
+  if(entry && entry.progress<1 && event.target.matches(':focus-visible')){
+   inventoryTrack.scrollLeft=entry.center-inventoryTrack.clientWidth/2;
+   paintInventory();
+  }
+ },on);
  let mousePan=null,ignoreMouseClick=false;
  inventoryTrack.addEventListener('dragstart',event=>event.preventDefault(),on);
  inventoryTrack.addEventListener('pointerdown',event=>{
@@ -101,9 +141,7 @@ function ContinuousTimeline(root, options){
   const cursor=index<0?first:index;
   const next=event.key==='End'?inventoryItems.length-1:event.key==='Home'?0:bound(cursor+(event.key==='ArrowRight'?1:-1),0,inventoryItems.length-1);
   inventoryItems[next].focus({preventScroll:true});
-  const item=inventoryItems[next],x=item.offsetLeft,w=inventoryTrack.clientWidth;
-  const left=bound(inventoryTrack.scrollLeft,x+item.offsetWidth-w,x);
-  inventoryTrack.scrollTo({left,behavior:reduce.matches?'instant':'smooth'});
+  inventoryTrack.scrollTo({left:mounts[next].center-inventoryTrack.clientWidth/2,behavior:reduce.matches?'instant':'smooth'});
  },on);
  const ns='http://www.w3.org/2000/svg';
  function path(parent,cls){const el=document.createElementNS(ns,'path');el.setAttribute('class',cls);parent.append(el);return el}
@@ -120,7 +158,6 @@ function ContinuousTimeline(root, options){
  let lastWidth=0,lastHeight=0,pointers=new Map(),pinch=null,drag=null,blockClick=0;
  const min=.75,max=4;
  const center=()=>unproject((sc.scrollLeft+sc.clientWidth/2)/scale);
- const ratio=(a,b,s)=>bound((s-a)/(b-a),0,1);
  function measureLabels(){leaves.forEach(l=>{l.captionHeight=l.node.querySelector('.twig-caption').offsetHeight})}
  function layout(){
   const h=sc.clientHeight,mid=h*.5,subAlpha=ratio(1.05,1.75,scale),phaseAlpha=ratio(1.95,2.85,scale);
@@ -161,14 +198,10 @@ function ContinuousTimeline(root, options){
    if(progress===l.progress)return;
    l.progress=progress;
    const stem=ratio(0,.55,progress);
-   const fold=ratio(.55,1,progress);
-   const open=fold*fold*(3-2*fold);
+   const open=unfoldPrint(l.node,progress);
    l.reveal.style.strokeDashoffset=100*(1-stem);
    l.tip.style.strokeDashoffset=-99.98*stem;
    l.tip.style.opacity=ratio(0,.08,progress)*(1-open);
-   l.node.style.setProperty('--unfold',open);
-   l.node.style.setProperty('--caption',ratio(.72,.98,progress));
-   l.node.style.pointerEvents=open>.2?'auto':'none';
   });
   if(sc.clientWidth===lastWidth)camera.position=center();camera.scale=scale;
   const i=bound(Math.floor(camera.position),0,eras.length-1);select.value=String(i);slider.value=1000*left/Math.max(1,sc.scrollWidth-width);
@@ -233,7 +266,7 @@ function ContinuousTimeline(root, options){
   if(e.ctrlKey||e.metaKey){e.preventDefault();stopMotion();const local=localX(e);scaleAt(scale*Math.exp(-e.deltaY*.008),(sc.scrollLeft+local)/scale,local)}
   else if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();stopMotion();sc.scrollLeft+=e.deltaY*(e.deltaMode===1?16:1);paint()}
  },{...on,passive:false});
- document.fonts.ready.then(()=>{if(!signal.aborted){measureLabels();layout();paint()}});
+ document.fonts.ready.then(()=>{if(!signal.aborted){measureInventory();measureLabels();layout();paint()}});
  const observer=new ResizeObserver(()=>{
   if(sc.clientWidth===lastWidth&&sc.clientHeight===lastHeight)return;
   const position=camera.position;lastWidth=sc.clientWidth;lastHeight=sc.clientHeight;stopMotion();measureLabels();layout();sc.scrollLeft=project(position)*scale-lastWidth/2;paint();
