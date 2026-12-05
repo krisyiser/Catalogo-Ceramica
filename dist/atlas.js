@@ -113,7 +113,7 @@ function render(move=true){
  app.innerHTML='<section class="page '+(info?'detail':'')+'">'+body+'</section>';
  Recorrido.chrome();if(route==='inicio'||route==='cronologia'||route==='coleccion')Recorrido.mount();else Recorrido.leave();
  if(state[route])updateResults(route);
- const group=({inicio:'cronologia',fecha:'cronologia',ficha:'catalogo',tipo:'catalogo',lira:'catalogo',imagen:'imagenes',fuente:'fuentes'})[route]||route;
+ const group=({inicio:'cronologia',coleccion:'catalogo',fecha:'cronologia',ficha:'catalogo',tipo:'catalogo',lira:'catalogo',imagen:'imagenes',fuente:'fuentes'})[route]||route;
  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+group)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.title=route==='inicio'?title:(record?.denominación||record?.descripción||record?.nombre||record?.título||app.querySelector('h2')?.textContent||'Ficha')+' · '+title;
  if(move){window.scrollTo(0,0);document.querySelector('main').focus({preventScroll:true})}
