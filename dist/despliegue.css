@@ -38,16 +38,9 @@
 }
 .specimen-paper .drawer-plate { background: #efe8d8; }
 .specimen-paper .open-lens img { display: block; width: 100%; height: auto; max-height: min(28dvh, 230px); object-fit: contain; }
-.fold-print {
-  position: absolute;
-  pointer-events: none;
-  object-fit: contain;
-  max-width: none;
-  max-height: none;
-  background: #efe8d8;
-  border-radius: 4px;
-}
-.fold-source, .fold-illustration .open-lens img { visibility: hidden; }
+.specimen-grains {position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;}
+.specimen-mask {position:absolute;width:0;height:0;pointer-events:none;}
+.fold-source {visibility:hidden;}
 @media (max-width: 760px) {
   .specimen-paper {
     inset: auto 8px max(8px,env(safe-area-inset-bottom));
@@ -63,3 +56,4 @@
 @media (prefers-reduced-motion: reduce) {
   .specimen-paper { transition: none; }
 }
+
