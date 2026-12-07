@@ -11654,5 +11654,1764 @@
       }
     },
     "nuevas_imágenes": 0
+  },
+  "rasgos_identificacion": {
+    "LAR-1a": [
+      {
+        "source": "LIR-REV",
+        "page": "139, 155",
+        "scope": "type",
+        "fields": {
+          "decoration": "Lira incluye piezas con relieves añadidos, modelado y tiras o molduras aplicadas.",
+          "compare": "La revisión reúne aquí las antiguas categorías Café claro y Baño y pasta crema. La variación del café por sí sola no separa esos tipos."
+        },
+        "fields_en": {
+          "decoration": "Lira includes pieces with applied reliefs, modelling and attached clay strips or mouldings.",
+          "compare": "The revision includes the earlier Light Brown and Cream Wash and Paste categories here. Variations in brown alone do not separate them."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "132",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo I doméstico: grano burdo e inclusiones medianas y gruesas.",
+          "texture": "Grupo I: pasta semicompacta y porosa. La cara de las vasijas suele estar alisada.",
+          "thickness": "4–15 mm en el conjunto del grupo I. El intervalo reúne varios tipos."
+        },
+        "fields_en": {
+          "paste": "Domestic group I: coarse fabric with medium and coarse inclusions.",
+          "texture": "Group I: semi-compact, porous fabric. Vessel surfaces are usually smoothed.",
+          "thickness": "4–15 mm across group I. This range pools several types."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "264–265",
+        "scope": "example",
+        "fields": {
+          "paste": "En muestras de El Tajín, la petrografía identifica vidrio volcánico, cuarzo y feldespatos en el subgrupo de arcilla volcánica local. Es una comparación de laboratorio."
+        },
+        "fields_en": {
+          "paste": "In samples from El Tajín, petrography identifies volcanic glass, quartz and feldspars in the local volcanic clay subgroup. This is a laboratory comparison."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "266",
+        "scope": "example",
+        "fields": {
+          "paste": "También hay muestras con calcita aislada o formada en los poros. La autora considera posible que parte de la calcita se agregara a la arcilla."
+        },
+        "fields_en": {
+          "paste": "Some samples also contain isolated calcite grains or calcite formed in pores. The author considers that some calcite may have been added to the clay."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "263",
+        "scope": "example",
+        "fields": {
+          "form": "El entierro 17, en el juego de pelota de los edificios 7 y 8 de El Tajín, contenía una olla de este tipo."
+        },
+        "fields_en": {
+          "form": "Burial 17 at the ballcourt between Buildings 7 and 8 at El Tajín contained a jar of this type."
+        }
+      }
+    ],
+    "LAR-1b": [
+      {
+        "source": "LIR-REV",
+        "page": "155",
+        "scope": "type",
+        "fields": {
+          "paste": "Barro café muy oscuro, hasta negruzco.",
+          "form": "En la comparación con Du Solier aparecen cajetes grandes y poco profundos, con el borde dirigido hacia dentro."
+        },
+        "fields_en": {
+          "paste": "Very dark brown to blackish fabric.",
+          "form": "The comparison with Du Solier includes large shallow bowls with inward-turning rims."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "132",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo I doméstico: grano burdo e inclusiones medianas y gruesas.",
+          "texture": "Grupo I: pasta semicompacta y porosa. La cara de las vasijas suele estar alisada.",
+          "thickness": "4–15 mm en el conjunto del grupo I. El intervalo reúne varios tipos."
+        },
+        "fields_en": {
+          "paste": "Domestic group I: coarse fabric with medium and coarse inclusions.",
+          "texture": "Group I: semi-compact, porous fabric. Vessel surfaces are usually smoothed.",
+          "thickness": "4–15 mm across group I. This range pools several types."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "265, 269–270",
+        "scope": "example",
+        "fields": {
+          "paste": "En las muestras analizadas se reconocieron calcita, cuarzo, basalto y restos fósiles. Estos datos proceden del análisis mineralógico."
+        },
+        "fields_en": {
+          "paste": "Calcite, quartz, basalt and fossil remains were identified in the analysed samples. These are mineralogical findings."
+        }
+      }
+    ],
+    "LAR-1c": [
+      {
+        "source": "LIR-REV",
+        "page": "155",
+        "scope": "type",
+        "fields": {
+          "form": "En la comparación con Du Solier aparecen cajetes de fondo plano, con paredes rectas inclinadas hacia fuera, y ollas sin pulir."
+        },
+        "fields_en": {
+          "form": "The comparison with Du Solier includes flat-based bowls with straight, outward-sloping sides and unpolished jars."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "132",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo I doméstico: grano burdo e inclusiones medianas y gruesas.",
+          "texture": "Grupo I: pasta semicompacta y porosa. La cara de las vasijas suele estar alisada.",
+          "thickness": "4–15 mm en el conjunto del grupo I. El intervalo reúne varios tipos."
+        },
+        "fields_en": {
+          "paste": "Domestic group I: coarse fabric with medium and coarse inclusions.",
+          "texture": "Group I: semi-compact, porous fabric. Vessel surfaces are usually smoothed.",
+          "thickness": "4–15 mm across group I. This range pools several types."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "264–265",
+        "scope": "example",
+        "fields": {
+          "paste": "En muestras de El Tajín, la petrografía identifica vidrio volcánico, cuarzo y feldespatos en el subgrupo de arcilla volcánica local. Es una comparación de laboratorio."
+        },
+        "fields_en": {
+          "paste": "In samples from El Tajín, petrography identifies volcanic glass, quartz and feldspars in the local volcanic clay subgroup. This is a laboratory comparison."
+        }
+      },
+      {
+        "source": "JIM-SER",
+        "page": "61–62",
+        "scope": "example",
+        "fields": {
+          "thickness": "5–14 mm en la muestra de Rojiza Arenosa de Serafín.",
+          "paste": "Serafín: pasta rojiza a café claro, con arena, cuarzo, mica y hematita.",
+          "texture": "Serafín: pasta semicompacta y porosa, con granos de 0,2–0,5 mm.",
+          "surface": "Serafín: superficie alisada. En algunos fragmentos quedan vestigios de una posible cubierta crema."
+        },
+        "fields_en": {
+          "thickness": "5–14 mm in the Rojiza Arenosa sample from Serafín.",
+          "paste": "Serafín: reddish to light brown fabric containing sand, quartz, mica and haematite.",
+          "texture": "Serafín: semi-compact porous fabric with grains of 0.2–0.5 mm.",
+          "surface": "Serafín: smoothed surface. A possible cream coating survives in traces on some pieces."
+        }
+      }
+    ],
+    "LAR-1e": [
+      {
+        "source": "LIR-REV",
+        "page": "139, 155",
+        "scope": "type",
+        "fields": {
+          "paste": "Se compara con ejemplares de barro anaranjado.",
+          "decoration": "Pintura roja en la cara interior de los cajetes.",
+          "form": "Hay cajetes grandes y poco profundos de borde convergente, y formas con el borde aplanado hacia fuera."
+        },
+        "fields_en": {
+          "paste": "Compared with specimens made of orange clay.",
+          "decoration": "Red paint on the inner surface of bowls.",
+          "form": "Forms include broad shallow bowls with inward-turning rims and examples with a flattened, outward-projecting rim."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "132",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo I doméstico: grano burdo e inclusiones medianas y gruesas.",
+          "texture": "Grupo I: pasta semicompacta y porosa. La cara de las vasijas suele estar alisada.",
+          "thickness": "4–15 mm en el conjunto del grupo I. El intervalo reúne varios tipos."
+        },
+        "fields_en": {
+          "paste": "Domestic group I: coarse fabric with medium and coarse inclusions.",
+          "texture": "Group I: semi-compact, porous fabric. Vessel surfaces are usually smoothed.",
+          "thickness": "4–15 mm across group I. This range pools several types."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "264–265",
+        "scope": "example",
+        "fields": {
+          "paste": "En muestras de El Tajín, la petrografía identifica vidrio volcánico, cuarzo y feldespatos en el subgrupo de arcilla volcánica local. Es una comparación de laboratorio."
+        },
+        "fields_en": {
+          "paste": "In samples from El Tajín, petrography identifies volcanic glass, quartz and feldspars in the local volcanic clay subgroup. This is a laboratory comparison."
+        }
+      }
+    ],
+    "LAR-1dfg": [
+      {
+        "source": "LIR-REV",
+        "page": "139",
+        "scope": "type",
+        "fields": {
+          "decoration": "El rojo se concentra en el borde, sobre un baño blanco o crema. El fragmento de cuerpo o fondo puede conservar solo el baño claro.",
+          "compare": "Un fragmento claro sin borde puede parecer el antiguo Baño blanco. Busca la unión entre la franja roja y el fondo claro en piezas comparables."
+        },
+        "fields_en": {
+          "decoration": "Red paint is concentrated on the rim over a white or cream wash. A body or base sherd may preserve only the pale wash.",
+          "compare": "A pale sherd lacking its rim may resemble the old White Wash category. Look for the meeting of the red band and pale ground on comparative pieces."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "132",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo I doméstico: grano burdo e inclusiones medianas y gruesas.",
+          "texture": "Grupo I: pasta semicompacta y porosa. La cara de las vasijas suele estar alisada.",
+          "thickness": "4–15 mm en el conjunto del grupo I. El intervalo reúne varios tipos."
+        },
+        "fields_en": {
+          "paste": "Domestic group I: coarse fabric with medium and coarse inclusions.",
+          "texture": "Group I: semi-compact, porous fabric. Vessel surfaces are usually smoothed.",
+          "thickness": "4–15 mm across group I. This range pools several types."
+        }
+      }
+    ],
+    "LAR-1h": [
+      {
+        "source": "LIR-REV",
+        "page": "139, 155",
+        "scope": "type",
+        "fields": {
+          "paste": "Barro gris parduzco en las formas que Lira compara con Du Solier.",
+          "form": "Cajetes grandes, bajos y con bordes que se cierran hacia dentro."
+        },
+        "fields_en": {
+          "paste": "Greyish brown clay in the forms Lira compares with Du Solier.",
+          "form": "Large, shallow bowls with inward-turning rims."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "132",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo I doméstico: grano burdo e inclusiones medianas y gruesas.",
+          "texture": "Grupo I: pasta semicompacta y porosa. La cara de las vasijas suele estar alisada.",
+          "thickness": "4–15 mm en el conjunto del grupo I. El intervalo reúne varios tipos."
+        },
+        "fields_en": {
+          "paste": "Domestic group I: coarse fabric with medium and coarse inclusions.",
+          "texture": "Group I: semi-compact, porous fabric. Vessel surfaces are usually smoothed.",
+          "thickness": "4–15 mm across group I. This range pools several types."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "265, 269–270",
+        "scope": "example",
+        "fields": {
+          "paste": "En las muestras analizadas se reconocieron calcita, cuarzo, basalto y restos fósiles. Estos datos proceden del análisis mineralógico."
+        },
+        "fields_en": {
+          "paste": "Calcite, quartz, basalt and fossil remains were identified in the analysed samples. These are mineralogical findings."
+        }
+      }
+    ],
+    "LAR-1i": [
+      {
+        "source": "LIR-REV",
+        "page": "155",
+        "scope": "type",
+        "fields": {
+          "paste": "Barro anaranjado claro.",
+          "form": "Se describen ollas sin pulimento."
+        },
+        "fields_en": {
+          "paste": "Light orange fabric.",
+          "form": "Unpolished jars are described."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "132",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo I doméstico: grano burdo e inclusiones medianas y gruesas.",
+          "texture": "Grupo I: pasta semicompacta y porosa. La cara de las vasijas suele estar alisada.",
+          "thickness": "4–15 mm en el conjunto del grupo I. El intervalo reúne varios tipos."
+        },
+        "fields_en": {
+          "paste": "Domestic group I: coarse fabric with medium and coarse inclusions.",
+          "texture": "Group I: semi-compact, porous fabric. Vessel surfaces are usually smoothed.",
+          "thickness": "4–15 mm across group I. This range pools several types."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "265, 269–270",
+        "scope": "example",
+        "fields": {
+          "paste": "En la lámina delgada estudiada al microscopio se identificó vidrio volcánico. La autora propone un posible origen regional para este subgrupo."
+        },
+        "fields_en": {
+          "paste": "The thin section examined under the microscope contains volcanic glass. The author suggests a possible regional origin for this subgroup."
+        }
+      }
+    ],
+    "LAR-1j": [
+      {
+        "source": "LIR-REV",
+        "page": "139",
+        "scope": "type",
+        "fields": {
+          "compare": "Café claro doméstico aparece como 1k del catálogo anterior en la revisión, donde Lira lo incorpora a 1a. El antiguo 1j correspondía a Baño y pasta crema."
+        },
+        "fields_en": {
+          "compare": "The revision identifies Light Brown Domestic as 1k in the earlier catalogue and merges it with 1a. The earlier 1j meant Cream Wash and Paste."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "132",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo I doméstico: grano burdo e inclusiones medianas y gruesas.",
+          "texture": "Grupo I: pasta semicompacta y porosa. La cara de las vasijas suele estar alisada.",
+          "thickness": "4–15 mm en el conjunto del grupo I. El intervalo reúne varios tipos."
+        },
+        "fields_en": {
+          "paste": "Domestic group I: coarse fabric with medium and coarse inclusions.",
+          "texture": "Group I: semi-compact, porous fabric. Vessel surfaces are usually smoothed.",
+          "thickness": "4–15 mm across group I. This range pools several types."
+        }
+      },
+      {
+        "source": "JIM-SER",
+        "page": "65–66",
+        "scope": "example",
+        "fields": {
+          "thickness": "16–20 mm en la muestra de Serafín llamada 1k Café Claro Doméstico por Jiménez.",
+          "paste": "Serafín: pasta café clara, crema o gris con granos de cuarzo y grava.",
+          "decoration": "Serafín: banda roja alrededor de la boca, cerca del borde, sobre la pasta o sobre un engobe de la misma arcilla.",
+          "form": "Serafín: vasijas grandes de fondo plano y rugoso, paredes inclinadas y borde convergente de sección cuadrada."
+        },
+        "fields_en": {
+          "thickness": "16–20 mm in Jiménez’s 1k Light Brown Domestic sample from Serafín.",
+          "paste": "Serafín: light brown, cream or grey fabric with quartz and gravel.",
+          "decoration": "Serafín: a red band encircles the mouth near the rim on the bare fabric or a slip made from the same clay.",
+          "form": "Serafín: large vessels with flat, rough bases, sloping walls and inward-turning squared rims."
+        }
+      }
+    ],
+    "LAR-2a": [
+      {
+        "source": "LIR-REV",
+        "page": "140, 142",
+        "scope": "type",
+        "fields": {
+          "surface": "Baño negro con brillo de pulido. Algunas variantes combinan superficies negras con rojo o crema.",
+          "decoration": "Puede presentar relieves, canales o motivos al negativo, en los que el dibujo resalta por contraste con el fondo."
+        },
+        "fields_en": {
+          "surface": "Black wash with a polished sheen. Some varieties combine black with red or cream surfaces.",
+          "decoration": "Possible treatments include relief, grooves and resist designs, in which the motif contrasts with its ground."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "139",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo II: inclusiones medianas en una pasta semicompacta a compacta.",
+          "surface": "Grupo II: superficies pulidas o bruñidas.",
+          "thickness": "4–8 mm para las paredes del grupo II. La autora no desglosa el intervalo por tipo en esta descripción."
+        },
+        "fields_en": {
+          "paste": "Group II: medium inclusions in a semi-compact to compact fabric.",
+          "surface": "Group II: polished or burnished surfaces.",
+          "thickness": "4–8 mm for group II vessel walls. This description does not break down the range by type."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "264–265",
+        "scope": "example",
+        "fields": {
+          "paste": "En muestras de El Tajín, la petrografía identifica vidrio volcánico, cuarzo y feldespatos en el subgrupo de arcilla volcánica local. Es una comparación de laboratorio."
+        },
+        "fields_en": {
+          "paste": "In samples from El Tajín, petrography identifies volcanic glass, quartz and feldspars in the local volcanic clay subgroup. This is a laboratory comparison."
+        }
+      }
+    ],
+    "LAR-2b": [
+      {
+        "source": "LIR-REV",
+        "page": "141–142",
+        "scope": "type",
+        "fields": {
+          "surface": "Baño anaranjado rojizo pulido. Lira también agrupa aquí variantes que combinan superficies rojas con bayo o negro.",
+          "decoration": "El relieve es una de las variantes registradas."
+        },
+        "fields_en": {
+          "surface": "Polished reddish-orange wash. Lira also includes varieties combining red surfaces with buff or black.",
+          "decoration": "Relief decoration is one recorded variety."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "139",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo II: inclusiones medianas en una pasta semicompacta a compacta.",
+          "surface": "Grupo II: superficies pulidas o bruñidas.",
+          "thickness": "4–8 mm para las paredes del grupo II. La autora no desglosa el intervalo por tipo en esta descripción."
+        },
+        "fields_en": {
+          "paste": "Group II: medium inclusions in a semi-compact to compact fabric.",
+          "surface": "Group II: polished or burnished surfaces.",
+          "thickness": "4–8 mm for group II vessel walls. This description does not break down the range by type."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "264–265",
+        "scope": "example",
+        "fields": {
+          "paste": "En muestras de El Tajín, la petrografía identifica vidrio volcánico, cuarzo y feldespatos en el subgrupo de arcilla volcánica local. Es una comparación de laboratorio."
+        },
+        "fields_en": {
+          "paste": "In samples from El Tajín, petrography identifies volcanic glass, quartz and feldspars in the local volcanic clay subgroup. This is a laboratory comparison."
+        }
+      }
+    ],
+    "LAR-2c": [
+      {
+        "source": "LIR-REV",
+        "page": "142",
+        "scope": "type",
+        "fields": {
+          "decoration": "Pintura roja sobre un fondo anaranjado denominado «laca». Lira registra escasos ejemplares en El Tajín."
+        },
+        "fields_en": {
+          "decoration": "Red paint on an orange ground described as “laca”. Lira reports few examples at El Tajín."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "139",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo II: inclusiones medianas en una pasta semicompacta a compacta.",
+          "surface": "Grupo II: superficies pulidas o bruñidas.",
+          "thickness": "4–8 mm para las paredes del grupo II. La autora no desglosa el intervalo por tipo en esta descripción."
+        },
+        "fields_en": {
+          "paste": "Group II: medium inclusions in a semi-compact to compact fabric.",
+          "surface": "Group II: polished or burnished surfaces.",
+          "thickness": "4–8 mm for group II vessel walls. This description does not break down the range by type."
+        }
+      }
+    ],
+    "LAR-3a": [
+      {
+        "source": "LIR-REV",
+        "page": "143, 156",
+        "scope": "type",
+        "fields": {
+          "form": "La tabla de correspondencias relaciona el tipo con ollas grandes de paredes gruesas.",
+          "decoration": "Bandas de superficie áspera."
+        },
+        "fields_en": {
+          "form": "The correspondence table links this type to large, thick-walled jars.",
+          "decoration": "Bands with a rough surface."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "143",
+        "scope": "group",
+        "fields": {
+          "texture": "Grupo III: pasta burda, semicompacta y porosa.",
+          "thickness": "4–15 mm en el grupo III. Lira distingue sus tipos principalmente por la decoración."
+        },
+        "fields_en": {
+          "texture": "Group III: coarse, semi-compact and porous fabric.",
+          "thickness": "4–15 mm across group III. Lira distinguishes its types mainly by decoration."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "264–265",
+        "scope": "example",
+        "fields": {
+          "paste": "En muestras de El Tajín, la petrografía identifica vidrio volcánico, cuarzo y feldespatos en el subgrupo de arcilla volcánica local. Es una comparación de laboratorio."
+        },
+        "fields_en": {
+          "paste": "In samples from El Tajín, petrography identifies volcanic glass, quartz and feldspars in the local volcanic clay subgroup. This is a laboratory comparison."
+        }
+      },
+      {
+        "source": "JIM-SER",
+        "page": "69–70",
+        "scope": "example",
+        "fields": {
+          "thickness": "7–24 mm en el conjunto Bandas Ásperas Burda de Serafín.",
+          "texture": "Serafín: parte inferior del cuerpo rugosa, con una capa gruesa de barro que crea el relieve.",
+          "surface": "Serafín: alisado irregular. Se documenta pintura roja alrededor del cuello."
+        },
+        "fields_en": {
+          "thickness": "7–24 mm in the Coarse Rough Bands assemblage from Serafín.",
+          "texture": "Serafín: a thick layer of clay produces a rough surface on the lower body.",
+          "surface": "Serafín: irregular smoothing. Red paint around the neck is recorded."
+        }
+      }
+    ],
+    "LAR-3b": [
+      {
+        "source": "LIR-REV",
+        "page": "143–144",
+        "scope": "type",
+        "fields": {
+          "form": "Algunas ollas tienen cuerpo redondeado, cuello corto y borde curvado hacia fuera. También se citan tecomates.",
+          "decoration": "Bandas rugosas en el cuerpo. Entre las variantes hay una franja roja en el borde, dos filetes rojos o un cuello con dos acanaladuras."
+        },
+        "fields_en": {
+          "form": "Some jars have a rounded body, short neck and outward-curving rim. Neckless rounded vessels are also recorded.",
+          "decoration": "Rough bands on the body. Recorded variants have a red rim stripe, two red fillets or two grooves around the neck."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "143",
+        "scope": "group",
+        "fields": {
+          "texture": "Grupo III: pasta burda, semicompacta y porosa.",
+          "thickness": "4–15 mm en el grupo III. Lira distingue sus tipos principalmente por la decoración."
+        },
+        "fields_en": {
+          "texture": "Group III: coarse, semi-compact and porous fabric.",
+          "thickness": "4–15 mm across group III. Lira distinguishes its types mainly by decoration."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "264–265",
+        "scope": "example",
+        "fields": {
+          "paste": "En muestras de El Tajín, la petrografía identifica vidrio volcánico, cuarzo y feldespatos en el subgrupo de arcilla volcánica local. Es una comparación de laboratorio."
+        },
+        "fields_en": {
+          "paste": "In samples from El Tajín, petrography identifies volcanic glass, quartz and feldspars in the local volcanic clay subgroup. This is a laboratory comparison."
+        }
+      }
+    ],
+    "LAR-3c": [
+      {
+        "source": "LIR-REV",
+        "page": "143",
+        "scope": "type",
+        "fields": {
+          "paste": "Pasta crema con inclusiones negras medianas y gruesas, visibles en la fractura.",
+          "decoration": "Diseño negro sobre el barro crema.",
+          "compare": "La decoración se parece a la de Negro sobre Crema Huasteco (5i). La pasta granulosa con partículas negras ayuda a distinguir 3c de la pasta fina de 5i."
+        },
+        "fields_en": {
+          "paste": "Cream fabric with conspicuous medium and coarse black inclusions in the break.",
+          "decoration": "Black design on the cream fabric.",
+          "compare": "Decoration resembles Huastec Black on Cream (5i). The granular fabric and visible black grains help distinguish 3c from the fine fabric of 5i."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "143",
+        "scope": "group",
+        "fields": {
+          "texture": "Grupo III: pasta burda, semicompacta y porosa.",
+          "thickness": "4–15 mm en el grupo III. Lira distingue sus tipos principalmente por la decoración."
+        },
+        "fields_en": {
+          "texture": "Group III: coarse, semi-compact and porous fabric.",
+          "thickness": "4–15 mm across group III. Lira distinguishes its types mainly by decoration."
+        }
+      },
+      {
+        "source": "JIM-SER",
+        "page": "71–72",
+        "scope": "example",
+        "fields": {
+          "thickness": "3–12 mm en los cuatro fragmentos de Serafín que Jiménez clasifica como 3d Negro sobre Bayo.",
+          "decoration": "Serafín: franja negra próxima al borde interior y motivos geométricos negros en el exterior.",
+          "surface": "Serafín: acabado alisado y pintura aplicada directamente al barro."
+        },
+        "fields_en": {
+          "thickness": "3–12 mm in the four Serafín sherds that Jiménez classifies as 3d Black on Buff.",
+          "decoration": "Serafín: black stripe near the inner rim and black geometric designs on the exterior.",
+          "surface": "Serafín: smoothed surface, with paint applied directly to the clay."
+        }
+      }
+    ],
+    "LAR-3d": [
+      {
+        "source": "LIR-REV",
+        "page": "143, 145",
+        "scope": "type",
+        "fields": {
+          "surface": "La autora identifica el tratamiento como rastreado o escobillado. Ver figura 10a para contrastar la orientación de las marcas."
+        },
+        "fields_en": {
+          "surface": "The author identifies a scraped or brushed surface. Figure 10a shows the orientation of the marks."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "143",
+        "scope": "group",
+        "fields": {
+          "texture": "Grupo III: pasta burda, semicompacta y porosa.",
+          "thickness": "4–15 mm en el grupo III. Lira distingue sus tipos principalmente por la decoración."
+        },
+        "fields_en": {
+          "texture": "Group III: coarse, semi-compact and porous fabric.",
+          "thickness": "4–15 mm across group III. Lira distinguishes its types mainly by decoration."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "264–265",
+        "scope": "example",
+        "fields": {
+          "paste": "En muestras de El Tajín, la petrografía identifica vidrio volcánico, cuarzo y feldespatos en el subgrupo de arcilla volcánica local. Es una comparación de laboratorio."
+        },
+        "fields_en": {
+          "paste": "In samples from El Tajín, petrography identifies volcanic glass, quartz and feldspars in the local volcanic clay subgroup. This is a laboratory comparison."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "266",
+        "scope": "example",
+        "fields": {
+          "paste": "También hay muestras con calcita aislada o formada en los poros. La autora considera posible que parte de la calcita se agregara a la arcilla."
+        },
+        "fields_en": {
+          "paste": "Some samples also contain isolated calcite grains or calcite formed in pores. The author considers that some calcite may have been added to the clay."
+        }
+      }
+    ],
+    "LAR-3e": [
+      {
+        "source": "LIR-REV",
+        "page": "143, 146",
+        "scope": "type",
+        "fields": {
+          "decoration": "Pintura negra y roja sobre una capa de engobe blanco.",
+          "compare": "Comprueba la clave junto al nombre del autor. En el catálogo anterior la clave 3e designaba una cerámica de pasta fina, Negro sobre crema huaxteco."
+        },
+        "fields_en": {
+          "decoration": "Black and red paint over white slip.",
+          "compare": "Read the code together with the published name. In the earlier catalogue 3e referred to a fine ware, Huastec Black on Cream."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "143",
+        "scope": "group",
+        "fields": {
+          "texture": "Grupo III: pasta burda, semicompacta y porosa.",
+          "thickness": "4–15 mm en el grupo III. Lira distingue sus tipos principalmente por la decoración."
+        },
+        "fields_en": {
+          "texture": "Group III: coarse, semi-compact and porous fabric.",
+          "thickness": "4–15 mm across group III. Lira distinguishes its types mainly by decoration."
+        }
+      }
+    ],
+    "LAR-4a": [
+      {
+        "source": "LIR-REV",
+        "page": "145–146",
+        "scope": "type",
+        "fields": {
+          "paste": "Pasta burda. Lira la compara con la arcilla de sus tipos 1a, 1b, 1c y 1dfg.",
+          "form": "Comal o plancha de cocción de tortillas. La figura 10b muestra los perfiles publicados."
+        },
+        "fields_en": {
+          "paste": "Coarse fabric. Lira compares its clay with her types 1a, 1b, 1c and 1dfg.",
+          "form": "A comal is a griddle used for cooking tortillas. Published profiles appear in figure 10b."
+        }
+      }
+    ],
+    "LAR-5a": [
+      {
+        "source": "LIR-REV",
+        "page": "152",
+        "scope": "type",
+        "fields": {
+          "surface": "Superficie fuertemente erosionada.",
+          "compare": "Lira encuentra la misma pasta en 5a y en Anaranjada fina (5d). En su muestra distingue 5a por la erosión de la superficie."
+        },
+        "fields_en": {
+          "surface": "Heavily eroded surface.",
+          "compare": "Lira found the same fabric in 5a and Fine Orange (5d). In her assemblage, she distinguished 5a by its heavily eroded surface."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "146",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo V: pasta de grano muy fino.",
+          "thickness": "La autora describe paredes delgadas para el grupo V, sin indicar una medida en milímetros en esta descripción."
+        },
+        "fields_en": {
+          "paste": "Group V: very fine-grained fabric.",
+          "thickness": "The author describes thin walls for group V without giving a measurement in millimetres in this description."
+        }
+      },
+      {
+        "source": "JIM-SER",
+        "page": "72–73",
+        "scope": "example",
+        "fields": {
+          "decoration": "Serafín: esgrafiados geométricos exteriores, con grecas y líneas paralelas o en V. En algunos ejemplares aparece una cubierta blanca o roja sobre el naranja.",
+          "paste": "Serafín: los fragmentos contienen granos escasos de cuarzo y calcita a pesar del nombre histórico."
+        },
+        "fields_en": {
+          "decoration": "Serafín: geometric sgraffito on the exterior includes stepped motifs and parallel or V-shaped lines. Some specimens have a white or red coating over the orange ground.",
+          "paste": "Serafín: the sherds contain sparse quartz and calcite grains despite the historical name."
+        }
+      }
+    ],
+    "LAR-5b": [
+      {
+        "source": "LIR-REV",
+        "page": "152",
+        "scope": "type",
+        "fields": {
+          "compare": "Lira relaciona este tipo con Marfil de Du Solier. Considera imprecisa la equivalencia con el subtipo Marfil de Krötser y deja abierto el lugar de producción."
+        },
+        "fields_en": {
+          "compare": "Lira links this type to Du Solier’s Marfil. She questions its equivalence with Krötser’s Marfil subtype and leaves the place of manufacture open."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "146",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo V: pasta de grano muy fino.",
+          "thickness": "La autora describe paredes delgadas para el grupo V, sin indicar una medida en milímetros en esta descripción."
+        },
+        "fields_en": {
+          "paste": "Group V: very fine-grained fabric.",
+          "thickness": "The author describes thin walls for group V without giving a measurement in millimetres in this description."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "126, 152",
+        "scope": "type",
+        "fields": {
+          "surface": "En el Marfil de Du Solier, con el que Lira identifica este tipo, se describe un baño notablemente grueso.",
+          "decoration": "Algunos fragmentos del material de Du Solier presentan motivos al negativo."
+        },
+        "fields_en": {
+          "surface": "Du Solier’s Marfil, which Lira identifies with this type, is described as having a notably thick wash.",
+          "decoration": "Some sherds in Du Solier’s assemblage show resist decoration."
+        }
+      }
+    ],
+    "LAR-5c": [
+      {
+        "source": "LIR-REV",
+        "page": "147, 152",
+        "scope": "type",
+        "fields": {
+          "paste": "Pasta crema muy semejante a la de 5i.",
+          "form": "Platos de fondo plano, cajetes con tres soportes y cuencos pequeños.",
+          "decoration": "Se registran trazos negros, cafés y rojizos sobre la pasta crema e incisiones en el fondo de cajetes trípodes.",
+          "compare": "Para separarlo de Negro sobre Crema Huasteco (5i), compara el perfil y la base además del color."
+        },
+        "fields_en": {
+          "paste": "Cream fabric closely resembling that of 5i.",
+          "form": "Flat-based plates, bowls with three supports and small bowls.",
+          "decoration": "Black, brown and reddish designs occur on cream fabric. Some tripod bowls have incisions on the base.",
+          "compare": "To distinguish it from Huastec Black on Cream (5i), compare profile and base as well as colour."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "146",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo V: pasta de grano muy fino.",
+          "thickness": "La autora describe paredes delgadas para el grupo V, sin indicar una medida en milímetros en esta descripción."
+        },
+        "fields_en": {
+          "paste": "Group V: very fine-grained fabric.",
+          "thickness": "The author describes thin walls for group V without giving a measurement in millimetres in this description."
+        }
+      }
+    ],
+    "LAR-5d": [
+      {
+        "source": "LIR-REV",
+        "page": "148, 152",
+        "scope": "type",
+        "fields": {
+          "paste": "Pasta anaranjada fina.",
+          "decoration": "Puede llevar decoración rayada.",
+          "compare": "Lira describe Naranja sobre laca grabado de Medellín como algo más grueso y con inclusiones mayores que las de Anaranjada fina."
+        },
+        "fields_en": {
+          "paste": "Fine orange fabric.",
+          "decoration": "May have scored decoration.",
+          "compare": "Lira describes Medellín’s Engraved Orange Lacquer as somewhat thicker and coarser-tempered than Fine Orange."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "146",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo V: pasta de grano muy fino.",
+          "thickness": "La autora describe paredes delgadas para el grupo V, sin indicar una medida en milímetros en esta descripción."
+        },
+        "fields_en": {
+          "paste": "Group V: very fine-grained fabric.",
+          "thickness": "The author describes thin walls for group V without giving a measurement in millimetres in this description."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "263",
+        "scope": "example",
+        "fields": {
+          "form": "La autora cita un plato pequeño de este tipo en el entierro 17, en el juego de pelota de los edificios 7 y 8 de El Tajín."
+        },
+        "fields_en": {
+          "form": "The author records a small plate of this type in Burial 17 at the ballcourt between Buildings 7 and 8 at El Tajín."
+        }
+      }
+    ],
+    "LAR-5e": [
+      {
+        "source": "LIR-REV",
+        "page": "146, 157",
+        "scope": "type",
+        "fields": {
+          "decoration": "Motivos rojos sobre fondo crema."
+        },
+        "fields_en": {
+          "decoration": "Red designs on a cream ground."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "146",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo V: pasta de grano muy fino.",
+          "thickness": "La autora describe paredes delgadas para el grupo V, sin indicar una medida en milímetros en esta descripción."
+        },
+        "fields_en": {
+          "paste": "Group V: very fine-grained fabric.",
+          "thickness": "The author describes thin walls for group V without giving a measurement in millimetres in this description."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "263",
+        "scope": "example",
+        "fields": {
+          "form": "El entierro 17, en el juego de pelota de los edificios 7 y 8 de El Tajín, contenía un plato pequeño.",
+          "decoration": "Ese plato presentaba esgrafiado, es decir, líneas raspadas en la superficie."
+        },
+        "fields_en": {
+          "form": "Burial 17 at the ballcourt between Buildings 7 and 8 at El Tajín contained a small plate.",
+          "decoration": "That plate had sgraffito, or lines scratched into its surface."
+        }
+      }
+    ],
+    "LAR-5f": [
+      {
+        "source": "LIR-REV",
+        "page": "146, 149–150",
+        "scope": "type",
+        "fields": {
+          "decoration": "Decoración negra sobre fondo rojo. Las figuras 13 y 14 permiten contrastar las formas publicadas."
+        },
+        "fields_en": {
+          "decoration": "Black decoration on a red ground. Figures 13 and 14 show forms for comparison."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "146",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo V: pasta de grano muy fino.",
+          "thickness": "La autora describe paredes delgadas para el grupo V, sin indicar una medida en milímetros en esta descripción."
+        },
+        "fields_en": {
+          "paste": "Group V: very fine-grained fabric.",
+          "thickness": "The author describes thin walls for group V without giving a measurement in millimetres in this description."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "269, 271",
+        "scope": "example",
+        "fields": {
+          "paste": "La figura 10 muestra material de El Tajín de pasta naranja. El grupo analizado contiene calcita, cuarzo y hematita."
+        },
+        "fields_en": {
+          "paste": "Figure 10 shows orange-fabric material from El Tajín. The analysed group contains calcite, quartz and haematite."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "263",
+        "scope": "example",
+        "fields": {
+          "form": "Entre las ofrendas del entierro 11, en el edificio 15 de El Tajín, figura un plato de pasta rojiza."
+        },
+        "fields_en": {
+          "form": "A plate made from reddish fabric was among the offerings in Burial 11, Building 15, El Tajín."
+        }
+      }
+    ],
+    "LAR-5g": [
+      {
+        "source": "LIR-SIM",
+        "page": "956",
+        "scope": "type",
+        "fields": {
+          "paste": "Lira incluye Tres Picos entre los tipos de pasta crema fina."
+        },
+        "fields_en": {
+          "paste": "Lira includes Tres Picos among the fine cream-paste types."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "146",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo V: pasta de grano muy fino.",
+          "thickness": "La autora describe paredes delgadas para el grupo V, sin indicar una medida en milímetros en esta descripción."
+        },
+        "fields_en": {
+          "paste": "Group V: very fine-grained fabric.",
+          "thickness": "The author describes thin walls for group V without giving a measurement in millimetres in this description."
+        }
+      },
+      {
+        "source": "LIR-PET",
+        "page": "263",
+        "scope": "example",
+        "fields": {
+          "form": "La autora cita un plato pequeño de este tipo en el entierro 17, en el juego de pelota de los edificios 7 y 8 de El Tajín."
+        },
+        "fields_en": {
+          "form": "The author records a small plate of this type in Burial 17 at the ballcourt between Buildings 7 and 8 at El Tajín."
+        }
+      }
+    ],
+    "LAR-5h": [
+      {
+        "source": "LIR-REV",
+        "page": "146, 154",
+        "scope": "type",
+        "fields": {
+          "compare": "Lira lo sitúa en las pastas finas y señala semejanzas estilísticas con cerámicas de la zona de Cempoala. La denominación por sí sola no establece presencia de metal."
+        },
+        "fields_en": {
+          "compare": "Lira assigns it to the fine wares and notes stylistic links with pottery from the Cempoala area. The name alone does not establish the presence of metal."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "146",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo V: pasta de grano muy fino.",
+          "thickness": "La autora describe paredes delgadas para el grupo V, sin indicar una medida en milímetros en esta descripción."
+        },
+        "fields_en": {
+          "paste": "Group V: very fine-grained fabric.",
+          "thickness": "The author describes thin walls for group V without giving a measurement in millimetres in this description."
+        }
+      },
+      {
+        "source": "MED-1960",
+        "page": "128",
+        "scope": "example",
+        "fields": {
+          "form": "Ejemplo regional de Isla de Sacrificios: vaso de la figura 77.",
+          "decoration": "En ese vaso aparece una figura de guerrero. Es un motivo documentado en ese ejemplar regional."
+        },
+        "fields_en": {
+          "form": "Regional comparison from Isla de Sacrificios: the vessel illustrated in figure 77.",
+          "decoration": "This vessel depicts a warrior. The motif is documented on this regional example."
+        }
+      }
+    ],
+    "LAR-5i": [
+      {
+        "source": "LIR-REV",
+        "page": "143, 152–153",
+        "scope": "type",
+        "fields": {
+          "paste": "Pasta fina de color crema.",
+          "decoration": "Decoración negra sobre el fondo crema.",
+          "compare": "En Negro sobre Crema Granuloso (3c) destacan partículas negras medianas o gruesas. Compara también el perfil con Quiahuiztlan (5c), de pasta semejante."
+        },
+        "fields_en": {
+          "paste": "Fine cream fabric.",
+          "decoration": "Black decoration on a cream ground.",
+          "compare": "Medium or coarse black grains stand out in Granular Black on Cream (3c). Compare the profile with Quiahuiztlan (5c), which has a similar fabric."
+        }
+      },
+      {
+        "source": "LIR-REV",
+        "page": "146",
+        "scope": "group",
+        "fields": {
+          "paste": "Grupo V: pasta de grano muy fino.",
+          "thickness": "La autora describe paredes delgadas para el grupo V, sin indicar una medida en milímetros en esta descripción."
+        },
+        "fields_en": {
+          "paste": "Group V: very fine-grained fabric.",
+          "thickness": "The author describes thin walls for group V without giving a measurement in millimetres in this description."
+        }
+      },
+      {
+        "source": "SIT-2010",
+        "page": "121",
+        "scope": "example",
+        "fields": {
+          "form": "La figura 58 muestra una olla con asa y vertedera del entierro 24, edificio 16 de El Tajín."
+        },
+        "fields_en": {
+          "form": "Figure 58 shows a jar with a handle and spout from Burial 24, Building 16 at El Tajín."
+        }
+      }
+    ],
+    "KRO-TERR": [
+      {
+        "source": "KRO-1973",
+        "page": "199",
+        "scope": "type",
+        "fields": {
+          "form": "Principalmente cajetes: algunos tienen base plana y paredes rectas que se abren hacia el borde; otros son redondeados. En la muestra, los bordes miden de 14 a 26 cm de diámetro.",
+          "thickness": "Pared de cajete: 3–10 mm. La mayoría de los ejemplares medía 5–8 mm.",
+          "paste": "Barro crema o rosado. Hay una pasta compacta con arena y poca piedra molida, a veces con centro negro, y otra más desmenuzable con mayor proporción de piedra.",
+          "surface": "Superficie lisa con una primera capa blanca. Puede quedar blanca mate o llevar encima tonos naranja, rojo anaranjado u ocre. El ahumado oscurece muchos ejemplares.",
+          "decoration": "Algunos cajetes tienen diseños en negativo. Otros presentan surcos paralelos junto al borde con escalones entre ellos."
+        },
+        "fields_en": {
+          "form": "Mostly bowls. Some have flat bases and straight, outward-sloping walls; others have a rounded profile. Rim diameters in the sample range from 14 to 26 cm.",
+          "thickness": "Bowl walls range from 3 to 10 mm thick. Most measure 5–8 mm.",
+          "paste": "Cream or pink clay. One fabric is compact, with sand, a little crushed stone and sometimes a black core. Another is more friable and contains more stone.",
+          "surface": "The smooth surface has a white undercoat. It may remain matt white or carry orange, orange-red or ochre paint. Smoking darkened many examples.",
+          "decoration": "Some bowls have negative designs. Others have parallel grooves separated by steps near the rim."
+        }
+      }
+    ],
+    "KRO-FOG": [
+      {
+        "source": "KRO-1973",
+        "page": "202",
+        "scope": "type",
+        "fields": {
+          "form": "Recipientes abiertos con base plana de unos 12 cm de diámetro. El borde mide de 24 a 45 cm de diámetro y la pared de 12 a 18 cm de altura. La pared suele abrirse mucho hacia afuera; existe también una variante de borde cerrado.",
+          "paste": "Pasta gruesa con abundantes partículas de piedra molida. Predomina el color crema y pocos fragmentos tienen centro negro. Algunos ejemplares de pared delgada tienen pasta rojiza.",
+          "texture": "Interior alisado y exterior tosco. Conviene comparar las dos caras del fragmento.",
+          "decoration": "Interior pintado de blanco o rojo. El borde suele tener otra capa roja."
+        },
+        "fields_en": {
+          "form": "Open vessels with a flat base about 12 cm across. Rim diameters range from 24 to 45 cm and wall heights from 12 to 18 cm. Walls usually flare outward. One variant has an inward-turning rim.",
+          "paste": "Coarse fabric containing abundant crushed stone. Most sherds are cream and few have a black core. Some thin-walled examples have reddish clay.",
+          "texture": "Smoothed on the inside and coarse on the outside. Compare both faces of the sherd.",
+          "decoration": "The interior is painted white or red. The rim often carries an additional red coat."
+        }
+      }
+    ],
+    "KRO-BAB": [
+      {
+        "source": "KRO-1973",
+        "page": "199–200",
+        "scope": "type",
+        "fields": {
+          "paste": "Barro compacto de color bayo con desgrasante de arena y piedra molida.",
+          "form": "Ollas sin asas. Los autores distinguen varios subtipos según el cuello y el acabado del hombro.",
+          "texture": "En el cuerpo inferior aparecen líneas paralelas sobre una zona de superficie áspera.",
+          "compare": "Un cuello aislado puede parecerse al del grupo. En algunos fragmentos los autores dejaron abierta la asignación por faltar la parte del cuerpo que muestra las bandas."
+        },
+        "fields_en": {
+          "paste": "Compact buff clay with sand and crushed stone temper.",
+          "form": "Handleless jars. The authors distinguish subtypes by neck shape and shoulder finish.",
+          "texture": "Parallel lines run across a roughened area on the lower body.",
+          "compare": "An isolated neck can resemble this group. The authors left some assignments open because the part of the body that bears the bands was missing."
+        }
+      }
+    ],
+    "KRO-ELA": [
+      {
+        "source": "KRO-1973",
+        "page": "200, 202",
+        "scope": "type",
+        "fields": {
+          "form": "Olla cuyo cuello lleva dos acanaladuras. Los cuellos de la muestra miden 15–18 cm de diámetro exterior y unos 7 cm de altura media.",
+          "surface": "Hombro generalmente pulido; el cuello va del rojo intenso al rojo parduzco.",
+          "decoration": "En el hombro hay trazos geométricos gris oscuro, más brillantes que el fondo, hechos en el barro fresco. Una franja estrecha con muescas separa el hombro de las bandas ásperas."
+        },
+        "fields_en": {
+          "form": "A jar with two grooves on the neck. In the sample, the necks are 15–18 cm across on the outside and average about 7 cm in height.",
+          "surface": "Usually a polished shoulder; neck colour ranges from strong red to brownish red.",
+          "decoration": "Dark grey geometric strokes on the shoulder are shinier than the background and were made in damp clay. A narrow notched strip separates the shoulder from the rough bands."
+        }
+      }
+    ],
+    "KRO-ARE": [
+      {
+        "source": "KRO-1973",
+        "page": "199, 210",
+        "scope": "example",
+        "fields": {
+          "form": "La comparación publicada se refiere a cajetes rojos de Las Higueras.",
+          "decoration": "Esgrafiado sobre el rojo: los motivos se interpretaron tentativamente como animales esquematizados.",
+          "compare": "El nombre Arellanos corresponde al subtipo esgrafiado de Terrazas lustroso que se reportó en el Montículo 1 de Las Higueras."
+        },
+        "fields_en": {
+          "form": "The published comparison concerns red bowls from Las Higueras.",
+          "decoration": "Designs scratched through the red surface have been tentatively interpreted as stylised animals.",
+          "compare": "Arellanos is the name of an engraved Terrazas lustroso subtype reported on Mound 1 at Las Higueras."
+        }
+      }
+    ],
+    "KRO-FLO": [
+      {
+        "source": "KRO-1973",
+        "page": "205, 213",
+        "scope": "example",
+        "fields": {
+          "form": "Un pequeño fragmento de borde doblado hacia afuera sugiere la forma de un florero. Se publicó junto con fragmentos de un jarrito de la misma terraza (figura 12).",
+          "surface": "El conjunto de fragmentos se describe con acabado tosco.",
+          "decoration": "En el conjunto se reportan líneas grabadas cuando el barro aún estaba fresco.",
+          "compare": "La semejanza con floreros de Teotihuacán es formal. El autor presenta la reconstrucción de la forma como tentativa."
+        },
+        "fields_en": {
+          "form": "A small outward-turning rim fragment suggests a flower-vase shape. It was published with sherds of a small jar from the same terrace (figure 12).",
+          "surface": "The set of fragments is described as coarsely finished.",
+          "decoration": "Lines cut while the clay was still damp are reported on this group of fragments.",
+          "compare": "The comparison with Teotihuacan vases concerns shape. The author treats the reconstruction as tentative."
+        },
+        "image": "IMG-043"
+      }
+    ],
+    "KRO-VAS": [
+      {
+        "source": "KRO-1973",
+        "page": "205, 213–214",
+        "scope": "example",
+        "fields": {
+          "form": "Se publicaron dos fragmentos de soportes calados, con aberturas en la pared del soporte. Se comparan con las patas de vasos cilíndricos trípodes (figura 12a y lámina 10).",
+          "compare": "Un soporte procede de la cala E2 y el otro, del escombro entre los edificios 20 y 21. La forma completa del recipiente se propone por comparación."
+        },
+        "fields_en": {
+          "form": "Two fragments of openwork feet have openings through their walls. They were compared with the feet of cylindrical tripod vessels (figure 12a and plate 10).",
+          "compare": "One foot is from trench E2; the other was found in rubble between buildings 20 and 21. The overall vessel shape is proposed by comparison."
+        },
+        "image": "IMG-045"
+      }
+    ],
+    "KRO-POZ": [
+      {
+        "source": "KRO-1973",
+        "page": "204",
+        "scope": "type",
+        "fields": {
+          "form": "Jarro con dos asas verticales entre el hombro y el cuello. El subtipo sin asas y con muescas en el cuello quedó como propuesta.",
+          "paste": "Pasta rojiza, porosa y bien cocida, sin centro negro en los fragmentos descritos.",
+          "thickness": "Los autores describen las paredes como delgadas. En este pasaje no dan una medida en milímetros.",
+          "surface": "La pared se raspó con hierba áspera cuando el barro estaba blando y después se cubrió con un baño blanco. En la capa blanca pueden verse pequeños hoyuelos."
+        },
+        "fields_en": {
+          "form": "A jug with two upright handles connecting the neck and shoulder. A handleless subtype with notches on the neck was suggested.",
+          "paste": "Reddish, porous, well-fired fabric. The sherds described had no black cores.",
+          "thickness": "The authors describe thin walls. This passage gives no measurement in millimetres.",
+          "surface": "The wall was scraped with coarse grass while the clay was soft and then coated in white. Small pits can appear in the white surface."
+        }
+      },
+      {
+        "source": "KRO-1973",
+        "page": "204",
+        "scope": "example",
+        "fields": {
+          "form": "El ejemplar mejor conservado tiene asas dobles. Se estimaron 21 cm de diámetro máximo, 10 cm en el cuello y 22 cm de altura."
+        },
+        "fields_en": {
+          "form": "The best-preserved example has double handles. Its estimated dimensions are 21 cm across the widest point, 10 cm across the neck and 22 cm high."
+        },
+        "image": "IMG-042"
+      }
+    ],
+    "KRO-MAT": [
+      {
+        "source": "KRO-1973",
+        "page": "202",
+        "scope": "type",
+        "fields": {
+          "form": "Cuello casi recto, de 17–22 cm de diámetro exterior; altura media de 6,5 cm.",
+          "surface": "El cuerpo queda blanco o crema mate.",
+          "decoration": "Busca dos franjas: suele haber rojo brillante en el borde y en la unión entre cuello y hombro.",
+          "compare": "El cuerpo globular es una reconstrucción propuesta. La presencia de un cinturón con muescas quedó sin confirmar."
+        },
+        "fields_en": {
+          "form": "Almost straight neck, 17–22 cm in outer diameter, with a mean height of 6.5 cm.",
+          "surface": "The body is matt white or cream.",
+          "decoration": "Look for two bands. Bright red usually marks the rim and the junction between the neck and shoulder.",
+          "compare": "The rounded body is a proposed reconstruction. The presence of a notched belt remains unconfirmed."
+        }
+      }
+    ],
+    "KRO-PUL": [
+      {
+        "source": "KRO-1973",
+        "page": "202",
+        "scope": "type",
+        "fields": {
+          "form": "Cuello abierto hacia afuera. En los ejemplares descritos, el borde mide 24–31 cm de diámetro y el interior del cuello 17–20 cm.",
+          "surface": "Cuello y hombro pulidos hasta el quiebre donde comienzan las bandas ásperas. El cuerpo varía entre café y gris.",
+          "decoration": "El interior del cuello y el borde suelen tener pintura roja brillante.",
+          "compare": "Observa la transición entre el hombro pulido y el cuerpo áspero. El contorno de la olla cambia de dirección en esa unión."
+        },
+        "fields_en": {
+          "form": "Outward-flaring neck. In the examples described the rim measures 24–31 cm across and the inside of the neck measures 17–20 cm.",
+          "surface": "Neck and shoulder polished up to the change in angle where the rough bands start. The body varies from brown to grey.",
+          "decoration": "The inside of the neck and the rim usually have bright red paint.",
+          "compare": "Follow the transition from polished shoulder to rough body. The outline changes direction at this junction."
+        }
+      }
+    ],
+    "KRO-GRU": [
+      {
+        "source": "KRO-1973",
+        "page": "202",
+        "scope": "type",
+        "fields": {
+          "thickness": "La pared supera los 10 mm de espesor.",
+          "form": "Ollas grandes de cuerpo globular y cuello casi recto, apenas abierto hacia afuera.",
+          "texture": "El cuerpo conserva bandas ásperas.",
+          "decoration": "El cuello suele ser blanco con el borde en rojo brillante.",
+          "compare": "Los autores proponen considerarlas variedad del subtipo Mate o de dos filetes rojos."
+        },
+        "fields_en": {
+          "thickness": "Wall thickness exceeds 10 mm.",
+          "form": "Large jars with rounded bodies and almost straight, slightly flared necks.",
+          "texture": "The body bears rough bands.",
+          "decoration": "The neck is usually white with a bright red rim.",
+          "compare": "The authors suggest treating these jars as a variety of the Mate or two-red-band subtype."
+        }
+      }
+    ],
+    "KRO-MAR": [
+      {
+        "source": "KRO-1973",
+        "page": "198–199",
+        "scope": "type",
+        "fields": {
+          "paste": "En el conjunto de pasta fina de El Tajín al que se adscribe este subtipo se describe barro rosado, compacto, con arena fina y sin centro gris o negro.",
+          "thickness": "Las paredes del conjunto de pasta fina se describen como delgadas, sin rango numérico en este pasaje.",
+          "form": "Hay ollitas redondeadas, con reborde en el cuello y tres soportes macizos redondeados, y cajetes de base plana con pared ligeramente abierta.",
+          "surface": "La capa de pintura crema es gruesa y se adhiere bien a la pared.",
+          "decoration": "Algunos ejemplares presentan diseños en negativo."
+        },
+        "fields_en": {
+          "paste": "The local fine-paste group to which this subtype is assigned is described as compact pink clay with fine sand and no grey or black core.",
+          "thickness": "Thin walls are reported for the fine-paste group; this passage gives no numerical range.",
+          "form": "Includes small rounded jars with a ridge on the neck and three solid round feet, and flat-based bowls with slightly flaring walls.",
+          "surface": "A thick coat of cream paint adheres firmly to the vessel wall.",
+          "decoration": "Some examples carry negative designs."
+        }
+      }
+    ],
+    "KRO-NAR": [
+      {
+        "source": "KRO-1973",
+        "page": "198–199",
+        "scope": "type",
+        "fields": {
+          "paste": "Pertenece al conjunto local de pasta fina rosada con arena fina, compacta, sin centro negro o gris.",
+          "thickness": "Las paredes del conjunto se describen como delgadas. El informe no da aquí un valor numérico.",
+          "form": "Cajetes con paredes rectas.",
+          "decoration": "Sobre la capa blanca hay pintura naranja y motivos geométricos grabados. Es útil buscar la combinación de las dos capas de color y los trazos."
+        },
+        "fields_en": {
+          "paste": "Assigned to the local group with compact pink fine paste, fine sand, and no black or grey core.",
+          "thickness": "The group is described as thin-walled. No numerical measurement is given here.",
+          "form": "Straight-sided bowls.",
+          "decoration": "Orange paint lies over a white coat, with engraved geometric motifs. Look for the two colour layers together with the incised pattern."
+        }
+      }
+    ],
+    "KRO-FIM": [
+      {
+        "source": "KRO-1973",
+        "page": "198, 205, 207, 213",
+        "scope": "type",
+        "fields": {
+          "form": "Figuras humanas hechas en molde. Los autores interpretan como masculinos los ejemplares de este conjunto.",
+          "paste": "La pasta de las figurillas moldeadas se describe como muy áspera.",
+          "surface": "Se conservan restos de estuco y pintura, incluida la roja.",
+          "compare": "En la misma excavación se distinguieron fragmentos de figurillas humanas modeladas a mano en pasta fina."
+        },
+        "fields_en": {
+          "form": "Mould-made human figures. The authors interpret the examples in this group as male.",
+          "paste": "The clay of the mould-made figurines is described as very coarse.",
+          "surface": "Traces of stucco and paint survive, including red paint.",
+          "compare": "The same excavations also yielded fragments of hand-modelled human figurines in fine paste."
+        }
+      }
+    ],
+    "KRO-ELE": [
+      {
+        "source": "KRO-1973",
+        "page": "213",
+        "scope": "example",
+        "fields": {
+          "compare": "La referencia corresponde a figurillas de la colección de Electra, cerca de San Luis Potosí. En ese pasaje no se describen individualmente su pasta, sus medidas ni sus acabados."
+        },
+        "fields_en": {
+          "compare": "The report refers to figurines in the Electra collection from near San Luis Potosí. The passage does not give their individual fabric, measurements or finishes."
+        }
+      }
+    ],
+    "PAS-VAL": [
+      {
+        "source": "PAS-1997",
+        "page": "60–63",
+        "scope": "type",
+        "fields": {
+          "form": "El tipo reúne varias formas. En la variedad Valenzuela hay vasos cilíndricos con pies rectangulares macizos, bases de anillo y copas de pedestal.",
+          "surface": "En vasos de la variedad Valenzuela de fase Cacahuatal, el interior rojo brillante contrasta con los soportes sin pintar.",
+          "compare": "Comprueba la variedad. Pascual Soto también describe soportes rectangulares en Santa Rosa. Un pie aislado no basta para separarlas."
+        },
+        "fields_en": {
+          "form": "This type includes several shapes. The Valenzuela variety includes cylindrical vessels with solid rectangular feet, ring bases and pedestal cups.",
+          "surface": "In Cacahuatal-phase vessels of the Valenzuela variety, the glossy red interior contrasts with unpainted feet.",
+          "compare": "Check the variety. Pascual Soto also records rectangular feet for Santa Rosa. A single foot is insufficient to separate the two."
+        }
+      },
+      {
+        "source": "PAS-2004",
+        "page": "310, 314",
+        "scope": "example",
+        "fields": {
+          "decoration": "El tiesto de EP6 presenta líneas incisas en el cuerpo de un vaso cilíndrico trípode.",
+          "date": "El pie asigna el fragmento de Morgadal Grande a Cacahuatal (ca. 350–600 d. C.). El fechado de 460 ± 40 d. C. corresponde al carbón asociado."
+        },
+        "fields_en": {
+          "decoration": "The EP6 sherd bears incised lines on the body of a cylindrical tripod vessel.",
+          "date": "The caption assigns the Morgadal Grande sherd to Cacahuatal (ca. 350–600 CE). The date of 460 ± 40 CE comes from associated charcoal."
+        },
+        "image": "IMG-031"
+      }
+    ],
+    "PAS-SRO": [
+      {
+        "source": "PAS-1997",
+        "page": "66–67",
+        "scope": "type",
+        "fields": {
+          "form": "En Morgadal Grande predominan los cajetes con paredes que se abren hacia la boca y los vasos cilíndricos trípodes. Se describen soportes rectangulares.",
+          "paste": "Los fragmentos tempranos dejan ver barro café bajo el recubrimiento.",
+          "surface": "En los fragmentos tempranos, el baño casi negro cubre de forma desigual. En los más tardíos de esta serie, el color café o rojizo es más uniforme.",
+          "decoration": "En algunos soportes rectangulares se observa pintura; también hay soportes moldeados sin pintar.",
+          "thickness": "Pascual Soto describe paredes muy gruesas en los ejemplares tempranos y más delgadas en los tardíos de Morgadal Grande. La comparación es cualitativa."
+        },
+        "fields_en": {
+          "form": "At Morgadal Grande, common shapes are bowls that flare toward the mouth and cylindrical tripod vessels. Rectangular feet are recorded.",
+          "paste": "Early sherds show brown clay beneath the coating.",
+          "surface": "The near-black coating on early sherds is uneven. Later sherds in this series have a more even brown or reddish coating.",
+          "decoration": "Some rectangular feet carry paint. Others have moulded decoration and remain unpainted.",
+          "thickness": "Pascual Soto describes very thick walls in early examples and thinner walls in later ones at Morgadal Grande. This is a qualitative comparison."
+        }
+      },
+      {
+        "source": "PAS-2004",
+        "page": "310, 314",
+        "scope": "example",
+        "fields": {
+          "decoration": "El tiesto de EP6 presenta líneas incisas en el cuerpo de un vaso cilíndrico trípode.",
+          "date": "El pie asigna el fragmento de Morgadal Grande a Cacahuatal (ca. 350–600 d. C.). El fechado de 460 ± 40 d. C. corresponde al carbón asociado."
+        },
+        "fields_en": {
+          "decoration": "The EP6 sherd bears incised lines on the body of a cylindrical tripod vessel.",
+          "date": "The caption assigns the Morgadal Grande sherd to Cacahuatal (ca. 350–600 CE). The date of 460 ± 40 CE comes from associated charcoal."
+        },
+        "image": "IMG-031"
+      }
+    ],
+    "PAS-SAN": [
+      {
+        "source": "PAS-1997",
+        "page": "78",
+        "scope": "type",
+        "fields": {
+          "paste": "Pasta muy compacta, de color rojizo a amarillento.",
+          "form": "Se documentan vasos cilíndricos en El Pital. En la serie que describe Pascual Soto son frecuentes los pequeños soportes redondeados sin pintar.",
+          "surface": "Baño del mismo barro que la pasta. La pintura se pulió hasta obtener brillo.",
+          "decoration": "En la fase Cacahuatal se describe interior rojo y exterior blanco con diseños rojos.",
+          "thickness": "El autor recoge la descripción de paredes muy delgadas para los vasos cilíndricos de El Pital."
+        },
+        "fields_en": {
+          "paste": "Very compact clay body, ranging from reddish to yellowish.",
+          "form": "Cylindrical vessels are recorded at El Pital. Small rounded, unpainted feet are common in the series described by Pascual Soto.",
+          "surface": "A wash of the same clay as the body covers the surface. The paint was polished to a sheen.",
+          "decoration": "Cacahuatal-phase examples are described with a red interior and red designs on a white exterior.",
+          "thickness": "The author reports very thin walls specifically for the cylindrical vessels at El Pital."
+        }
+      },
+      {
+        "source": "PAS-1997",
+        "page": "79",
+        "scope": "example",
+        "fields": {
+          "decoration": "En el fragmento de la figura 28, las líneas se hicieron por incisión.",
+          "date": "Este fragmento del Barrio de los Alfareros, Morgadal Grande, está asignado a Cacahuatal (ca. 350–600 d. C.)."
+        },
+        "fields_en": {
+          "decoration": "On the sherd in figure 28, the lines are incised.",
+          "date": "This sherd from the Barrio de los Alfareros at Morgadal Grande is assigned to Cacahuatal (ca. 350–600 CE)."
+        },
+        "image": "IMG-201"
+      }
+    ],
+    "PAS-CAN": [
+      {
+        "source": "PAS-1997",
+        "page": "65, 68–69",
+        "scope": "type",
+        "fields": {
+          "form": "El candelero sencillo tiene una sola cavidad abierta en la parte superior. Si se conserva la boca, observa si da acceso a una única cámara.",
+          "paste": "Pascual Soto atribuye a los ejemplares de las figuras 22 y 23 de Morgadal Grande una pasta semejante a la de Valenzuela Pulido."
+        },
+        "fields_en": {
+          "form": "The simple candelero has a single cavity open at the top. If the mouth survives, check whether it leads into a single chamber.",
+          "paste": "Pascual Soto describes the clay body of the Morgadal Grande examples in figures 22 and 23 as similar to Valenzuela Polished."
+        }
+      },
+      {
+        "source": "PAS-2004",
+        "page": "314",
+        "scope": "example",
+        "fields": {
+          "form": "El ejemplar de la figura 12 conserva un cuerpo alargado y la abertura de la cámara.",
+          "date": "Plataforma D-Sur, Morgadal Grande. Fase Cacahuatal (ca. 350–600 d. C.) según el pie de la figura 12."
+        },
+        "fields_en": {
+          "form": "The example in figure 12 retains an elongated body and the opening of the chamber.",
+          "date": "D-Sur platform, Morgadal Grande. Figure 12 assigns this example to Cacahuatal (ca. 350–600 CE)."
+        },
+        "image": "IMG-021"
+      }
+    ],
+    "PAS-FIG": [
+      {
+        "source": "PAS-2004",
+        "page": "313",
+        "scope": "example",
+        "fields": {
+          "form": "La figura 10 muestra un fragmento de cuerpo con salientes que representan extremidades. Se conservan el torso y parte de las piernas.",
+          "date": "Ejemplar del pozo EP1/EE2, Plaza Poniente de Cerro Grande. El pie lo sitúa en Cacahuatal (ca. 350–600 d. C.)."
+        },
+        "fields_en": {
+          "form": "Figure 10 shows a fragment of a body with projecting limbs. The torso and parts of the legs survive.",
+          "date": "Example from test pit EP1/EE2, Plaza Poniente at Cerro Grande. The caption places it in Cacahuatal (ca. 350–600 CE)."
+        },
+        "image": "IMG-019"
+      }
+    ],
+    "PAS-VAS": [
+      {
+        "source": "PAS-2004",
+        "page": "313",
+        "scope": "example",
+        "fields": {
+          "form": "El ejemplar fotografiado conserva pared y parte del fondo. La atribución a un vaso cilíndrico con tres soportes está en el pie original; estos tres apoyos no se conservan en la foto.",
+          "date": "Fragmento de EP1/EE2, Plaza Poniente de Cerro Grande. Fase Cacahuatal (ca. 350–600 d. C.)."
+        },
+        "fields_en": {
+          "form": "The photographed example preserves part of the wall and base. The original caption identifies it as a cylindrical tripod vessel; the three feet are not preserved in the photograph.",
+          "date": "Sherd from EP1/EE2, Plaza Poniente at Cerro Grande. Cacahuatal phase (ca. 350–600 CE)."
+        },
+        "image": "IMG-020"
+      },
+      {
+        "source": "PAS-2004",
+        "page": "319",
+        "scope": "example",
+        "fields": {
+          "form": "En el Templo Rojo de Morgadal Grande se documentan tres fragmentos de soportes rectangulares atribuidos a esta forma.",
+          "paste": "El soporte más reciente del conjunto analizado es de pasta compacta café rojiza.",
+          "decoration": "Ese soporte carece de decoración. Los otros dos son gris oscuro y conservaban indicios de incisión."
+        },
+        "fields_en": {
+          "form": "At the Templo Rojo, Morgadal Grande, three rectangular foot fragments are attributed to this vessel form.",
+          "paste": "The latest foot in the reported assemblage has a compact reddish-brown clay body.",
+          "decoration": "That foot is undecorated. The other two are dark grey and showed traces of incision."
+        }
+      }
+    ],
+    "WIL-TAJ": [
+      {
+        "source": "PAS-2006",
+        "page": "114",
+        "scope": "type",
+        "fields": {
+          "paste": "En la variedad Tajín se describen tonos café a café muy pálido. La cocción suele ser completa, aunque partes gruesas del cuello y hombro pueden tener un núcleo gris u oscuro.",
+          "texture": "El exterior de la parte baja suele sentirse o verse rugoso. En los ejemplares tempranos hay hombros muy pulidos y sin color aplicado.",
+          "compare": "El cambio de dirección entre cuello y hombro suele ser más suave que en Totonoxtle. Los fragmentos pequeños del cuerpo de estas dos variedades pueden confundirse."
+        },
+        "fields_en": {
+          "paste": "Brown to very pale brown clay is reported for the Tajín variety. Firing is usually complete, but thicker neck and shoulder areas can have a grey or dark core.",
+          "texture": "The lower exterior commonly has a rough texture. Early examples include highly polished shoulders without applied colour.",
+          "compare": "The change of direction between neck and shoulder tends to be gentler than in Totonoxtle. Small body sherds of the two varieties can be difficult to tell apart."
+        }
+      },
+      {
+        "source": "PAS-2006",
+        "page": "113–114",
+        "scope": "example",
+        "fields": {
+          "form": "La figura 114A muestra un borde que se abre hacia fuera. El texto relaciona la pareja 114A–B con el contacto III/IIIA del Templo Rojo.",
+          "date": "La pareja de Morgadal Grande se asigna en el pie a Cacahuatal (ca. 350–600 d. C.) a Isla A (ca. 600–900 d. C.)."
+        },
+        "fields_en": {
+          "form": "Figure 114A shows an outward-flaring rim. The text links the pair 114A–B to the III/IIIA contact at the Templo Rojo.",
+          "date": "The caption assigns the Morgadal Grande pair to Cacahuatal (ca. 350–600 CE) through Isla A (ca. 600–900 CE)."
+        },
+        "image": "IMG-209"
+      }
+    ],
+    "HER-TOT": [
+      {
+        "source": "PAS-2006",
+        "page": "114",
+        "scope": "type",
+        "fields": {
+          "form": "Cambio de dirección marcado en el perfil de la olla. En la parte temprana de Cacahuatal, el cuello puede presentar canales.",
+          "surface": "El borde, cuello y hombro reciben mayor pulido que la parte baja.",
+          "texture": "El fondo apenas se alisa, pero suele mostrar menos rugosidad que en la variedad Tajín.",
+          "thickness": "Las paredes de los ejemplares tempranos de Cacahuatal suelen ser más gruesas que las de los tardíos.",
+          "compare": "Para separarla de Tajín Utilitario, busca el cambio brusco del perfil y compara el pulido del cuello con la superficie baja. Un tiesto del cuerpo puede ser insuficiente."
+        },
+        "fields_en": {
+          "form": "A pronounced bend marks the jar profile. In early Cacahuatal examples the neck may be channelled.",
+          "surface": "The rim, neck and shoulder are more thoroughly polished than the lower body.",
+          "texture": "The lower body is only lightly smoothed but tends to be less rough than in the Tajín variety.",
+          "thickness": "Walls on early Cacahuatal examples are generally thicker than on the later ones.",
+          "compare": "To distinguish it from Tajín Utility, look for the sharp bend and compare the polish on the neck with the lower surface. A body sherd alone may be inconclusive."
+        }
+      },
+      {
+        "source": "PAS-2006",
+        "page": "111",
+        "scope": "example",
+        "fields": {
+          "form": "La figura 111 muestra la curvatura del cuello y un labio que se abre hacia fuera en un fragmento de la variedad Totonoxtle.",
+          "date": "El pie atribuye este cuello de Morgadal Grande a Cacahuatal (ca. 350–600 d. C.)."
+        },
+        "fields_en": {
+          "form": "Figure 111 shows a curved neck and outward-flaring lip on a Totonoxtle-variety sherd.",
+          "date": "The caption assigns this neck from Morgadal Grande to Cacahuatal (ca. 350–600 CE)."
+        },
+        "image": "IMG-208"
+      },
+      {
+        "source": "PAS-2006",
+        "page": "112",
+        "scope": "example",
+        "fields": {
+          "form": "La figura 113 reconstruye una olla de cuerpo redondeado, cuello estrecho y borde que se abre. El dibujo muestra el perfil de la variedad Totonoxtle.",
+          "date": "El pie de esta reconstrucción de Morgadal Grande abarca Tecolutla (ca. 0–350 d. C.) a Cacahuatal (ca. 350–600 d. C.)."
+        },
+        "fields_en": {
+          "form": "Figure 113 reconstructs a round-bodied jar with a narrow neck and flaring rim. The drawing shows the Totonoxtle variety.",
+          "date": "The caption dates this Morgadal Grande reconstruction to Tecolutla (ca. 0–350 CE) through Cacahuatal (ca. 350–600 CE)."
+        },
+        "image": "IMG-211"
+      }
+    ],
+    "HER-RIV": [
+      {
+        "source": "PAS-2006",
+        "page": "112–113",
+        "scope": "type",
+        "fields": {
+          "paste": "Para la variedad Rivera, Pascual Soto describe un núcleo negro o gris oscuro por cocción incompleta y arena de cuarzo en proporción moderada. Los granos de cuarzo miden hasta 0.5 mm.",
+          "surface": "Variedad Rivera: interior ligeramente alisado. El borde, cuello y hombro exteriores se alisan y reciben un baño fino de arcilla con mica moscovita.",
+          "decoration": "En la variedad Rivera se describe pintura roja en el exterior del cuello y borde. A menudo se prolonga hacia la cara interior del borde y se pule ligeramente.",
+          "compare": "El tipo incluye las variedades Rivera y Totonoxtle. Los rasgos de pasta y pintura descritos aquí corresponden al pasaje sobre la variedad Rivera."
+        },
+        "fields_en": {
+          "paste": "For the Rivera variety, Pascual Soto describes a black or dark grey core from incomplete firing and a moderate quantity of quartz sand. The quartz grains measure up to 0.5 mm.",
+          "surface": "Rivera variety: the interior is lightly smoothed. The outer rim, neck and shoulder were smoothed and given a thin clay wash containing muscovite mica.",
+          "decoration": "In the Rivera variety, red paint on the outer neck and rim often extends over the inner rim and is lightly polished.",
+          "compare": "The type includes the Rivera and Totonoxtle varieties. The clay and paint traits listed here come from the description of the Rivera variety."
+        }
+      },
+      {
+        "source": "PAS-2006",
+        "page": "111",
+        "scope": "example",
+        "fields": {
+          "form": "La figura 111 muestra la curvatura del cuello y un labio que se abre hacia fuera en un fragmento de la variedad Totonoxtle.",
+          "date": "El pie atribuye este cuello de Morgadal Grande a Cacahuatal (ca. 350–600 d. C.)."
+        },
+        "fields_en": {
+          "form": "Figure 111 shows a curved neck and outward-flaring lip on a Totonoxtle-variety sherd.",
+          "date": "The caption assigns this neck from Morgadal Grande to Cacahuatal (ca. 350–600 CE)."
+        },
+        "image": "IMG-208"
+      },
+      {
+        "source": "PAS-2006",
+        "page": "112",
+        "scope": "example",
+        "fields": {
+          "form": "La figura 113 reconstruye una olla de cuerpo redondeado, cuello estrecho y borde que se abre. El dibujo muestra el perfil de la variedad Totonoxtle.",
+          "date": "El pie de esta reconstrucción de Morgadal Grande abarca Tecolutla (ca. 0–350 d. C.) a Cacahuatal (ca. 350–600 d. C.)."
+        },
+        "fields_en": {
+          "form": "Figure 113 reconstructs a round-bodied jar with a narrow neck and flaring rim. The drawing shows the Totonoxtle variety.",
+          "date": "The caption dates this Morgadal Grande reconstruction to Tecolutla (ca. 0–350 CE) through Cacahuatal (ca. 350–600 CE)."
+        },
+        "image": "IMG-211"
+      }
+    ],
+    "HER-ORT": [
+      {
+        "source": "PAS-2006",
+        "page": "291, 389",
+        "scope": "example",
+        "fields": {
+          "form": "Compara el contorno de un borde con la serie 245F. En el dibujo, algunos labios son redondeados y ensanchados; otros se prolongan casi en línea con la pared.",
+          "compare": "Las siluetas negras son cortes de la pared. La barra de 3 cm permite cotejar el perfil a escala; el color de la silueta representa la sección dibujada.",
+          "date": "La lista de ilustraciones atribuye los perfiles 245A–F de Morgadal Grande a la variedad Ortiz y a la fase Isla B."
+        },
+        "fields_en": {
+          "form": "Compare a rim outline with series 245F. The drawing includes rounded, thickened lips as well as lips that nearly follow the line of the wall.",
+          "compare": "The black shapes show cross-sections of vessel walls. Use the 3 cm scale bar to compare outlines. The black fill marks the drawn section.",
+          "date": "The list of figures assigns Morgadal Grande profiles 245A–F to the Ortiz variety and the Isla B phase."
+        },
+        "image": "IMG-210"
+      }
+    ],
+    "HER-RET": [
+      {
+        "source": "DU-1945",
+        "page": "163–164",
+        "scope": "type",
+        "fields": {
+          "form": "En las cabecitas del tipo I de Du Solier, comparadas con rostros de retrato, la frente es amplia y despejada. Faltan el tocado y la representación de cabello. Suelen tener boca entreabierta y orejas grandes.",
+          "paste": "Arcilla anaranjada o amarillo crema en la serie descrita por Du Solier.",
+          "compare": "En la lámina A, observa el grupo 7–11 del tipo I. Algunos ejemplares fueron retocados después del moldeado y otros parecen modelados a mano. El tipo II se ilustra en otro grupo de la misma lámina."
+        },
+        "fields_en": {
+          "form": "On Du Solier’s Type I heads, compared with portrait faces, the forehead is broad and bare. Hair and headdresses are not modelled. The mouth is often slightly open and the ears are large.",
+          "paste": "Orange or cream-yellow clay in the series described by Du Solier.",
+          "compare": "On plate A, look at Type I numbers 7–11. Some heads were retouched after moulding; others appear hand modelled. Type II occupies a separate group on the same plate."
+        }
+      }
+    ],
+    "HER-SJ": [
+      {
+        "source": "HER-2017",
+        "page": "146",
+        "scope": "type",
+        "fields": {
+          "form": "La tesis agrupa aquí figurillas masculinas hechas en molde. Conviene cotejar el rostro y la silueta con un ejemplar de procedencia conocida.",
+          "compare": "San José Acateno es una denominación de conjunto. Los numerales de los subtipos requieren cotejo con la lámina y el sistema del autor."
+        },
+        "fields_en": {
+          "form": "The thesis groups mould-made male figurines here. Compare the face and outline with an example of known provenance.",
+          "compare": "San José Acateno is a group designation. Subtype numbers require comparison with the plate and classification used by each author."
+        }
+      },
+      {
+        "source": "SIT-2010",
+        "page": "96–97",
+        "scope": "example",
+        "fields": {
+          "form": "En la figura 34, el rostro se representa de frente, bajo una franja ancha. La pieza dibujada tiene una extremidad inferior conservada."
+        },
+        "fields_en": {
+          "form": "In figure 34 the face is shown frontally below a broad band. One lower limb survives on this illustrated piece."
+        },
+        "image": "IMG-051"
+      },
+      {
+        "source": "PAS-2013",
+        "page": "112–113",
+        "scope": "example",
+        "fields": {
+          "date": "El pie de foto sitúa el ejemplar de EP11B, altar de la Plaza Norte de Morgadal Grande, hacia 950–1050 d. C."
+        },
+        "fields_en": {
+          "date": "The caption places the EP11B example from the Plaza Norte altar at Morgadal Grande around 950–1050 CE."
+        },
+        "image": "IMG-072"
+      }
+    ],
+    "HER-SJ1": [
+      {
+        "source": "HER-2017",
+        "page": "146",
+        "scope": "type",
+        "fields": {
+          "compare": "El pie de la figura 69 usa el numeral I; la nota 319 de la misma página remite al II. La imagen coincide con el panel II de la lámina A de Du Solier. La atribución específica a San José Acateno I queda pendiente."
+        },
+        "fields_en": {
+          "compare": "The figure 69 caption uses numeral I, while note 319 on the same page cites II. The image matches the Type II panel on Du Solier’s plate A. Its assignment to San José Acateno I remains unresolved."
+        }
+      }
+    ],
+    "HER-SJ5": [
+      {
+        "source": "DU-1945",
+        "page": "165",
+        "scope": "type",
+        "fields": {
+          "paste": "Para su tipo V, Du Solier describe barro de color crema.",
+          "form": "Figuras hechas en molde con poco relieve. La cara ocupa cerca de la mitad de la figura. La nariz es ancha y grande, y los ojos se marcan apenas con una incisión.",
+          "decoration": "Recubrimiento blanco que Du Solier compara con pintura al temple.",
+          "compare": "Du Solier utiliza el numeral V. La denominación San José Acateno V corresponde al cotejo posterior con la figura 70 de Hernández Libreros."
+        },
+        "fields_en": {
+          "paste": "Du Solier describes cream-coloured clay for his Type V.",
+          "form": "Mould-made figures in low relief. The face takes up about half the figure. The nose is large and broad, and the eyes are indicated by slight incisions.",
+          "decoration": "A white coating that Du Solier compares to tempera paint.",
+          "compare": "Du Solier uses numeral V. The name San José Acateno V comes from the later comparison with Hernández Libreros’s figure 70."
+        }
+      }
+    ]
   }
 }

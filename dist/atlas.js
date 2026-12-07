@@ -57,6 +57,7 @@ function updateResults(mode){
   }
   const has=li?Boolean(r.ejemplo):Boolean(r.imágenes_extraídas?.length);
   if(s.status&&s.status!=='todo'&&has!==(s.status==='si'))return false;
+  if(cat && traitMatches(r,s.q))return true;
   return term([r.id,r.denominación,r.nombre,r.descripción,r.título,r.autor,r.año,r.rango,r.clave,r.ámbito,r.contexto,r.procedencia,r.procedencia_del_ejemplo,F[r.fuente]?.autor,r.fuente].join(' '),s.q);
  });
  const content=rows.map(r=>cat?plainCard('ficha/'+r.id,r.denominación,r.rango+' · '+r.id,I[r.imágenes_extraídas[0]],F[r.fuente]?.autor):li?plainCard('tipo/'+r.id,r.nombre,'Clave '+r.clave,I[r.ejemplo],r.ejemplo?'Ejemplo documentado':'Ejemplo pendiente'):im?imageCard(r):'<article class="source"><p class="eyebrow">'+esc(r.id)+' · '+esc(r.año)+'</p><h3>'+link('fuente/'+r.id,r.título)+'</h3><p>'+esc(r.autor)+'</p></article>').join('');
@@ -67,6 +68,7 @@ function typePage(r){
  const rel=db.relaciones.filter(x=>x.origen===r.id||x.destino===r.id);
  const ids=r.imágenes_extraídas||[];
  return link('catalogo','Volver al catálogo','back')+intro(r.rango+' · '+r.id,r.denominación,r.ámbito)+table([['Clasificación',esc(r.grupo)],['Contexto',esc(r.contexto)],['Fuente',src(r.fuente,r.página)],['Evidencia',esc(r.estado_iconográfico)]])+
+ traitProfile(r,Recorrido.tr)+comparisonPicker(r,Recorrido.tr)+
  '<h3 class="sectionhead">Cronología documentada</h3>'+(chron.length?chron.map(x=>'<p>'+link('fecha/'+x.id,times(x))+' · '+esc(x.lugar)+' · '+src(x.fuente,x.página)+'</p>').join(''):'<p>El corpus aún no vincula esta denominación con una fecha o fase específica.</p>')+
  '<h3 class="sectionhead">Ejemplos ilustrados</h3>'+(ids.length?gallery(ids):'<p>Imagen pendiente de identificación documental.</p>')+
  (rel.length?'<h3 class="sectionhead">Relaciones entre clasificaciones</h3>'+rel.map(x=>{const dest=x.origen===r.id?x.destino:x.origen;return '<article class="relative"><strong>'+esc(x.relación)+'</strong> · '+(T[dest]?link('ficha/'+dest,T[dest].denominación):esc(dest))+'<p>'+esc(x.nota)+'</p>'+src(x.fuente,x.página)+'</article>'}).join(''):'')+
