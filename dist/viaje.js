@@ -69,8 +69,8 @@ const Recorrido=(()=>{
    (im?table([[tr('Figura','Figure'),esc(im.figura)],[tr('Procedencia del ejemplar','Origin of the example'),esc(im.procedencia)],[tr('Escala','Scale'),esc(im.escala)],[tr('Fuente','Source'),src(im.fuente,im.página)],[tr('Derechos','Rights'),esc(im.derechos)]])+link('imagen/'+im.id,tr('Consultar la imagen original','View original figure')):'')+
    (t?link('ficha/'+t.id,tr('Ficha académica completa','Full scholarly record'),'btn'):'')+(en()?'<p class="meta">Source records retain the original Spanish terminology.</p>':'');
   d.querySelector('.drawer-content').innerHTML=
-   '<div class="visit-head"><button class="sheet-grip" data-sheet aria-expanded="false" aria-label="'+tr('Expandir o contraer la ficha','Expand or collapse the sheet')+'"><i></i></button>'+
-   '<div class="visit-bar"><span class="visit-label">'+icon('catalog')+label+'</span><button data-close aria-label="'+tr('Cerrar ficha','Close record')+'">'+icon('close')+'</button></div><h2 id="specimen-title">'+esc(heading)+'</h2></div>'+
+   '<div class="visit-tools"><button data-close aria-label="'+tr('Cerrar ficha','Close record')+'">'+icon('close')+'</button></div><div class="visit-head"><button class="sheet-grip" data-sheet aria-expanded="false" aria-label="'+tr('Expandir o contraer la ficha','Expand or collapse the sheet')+'"><i></i></button>'+
+   '<div class="visit-bar"><span class="visit-label">'+icon('catalog')+label+'</span></div><h2 id="specimen-title">'+esc(heading)+'</h2></div>'+
    visual+'<div class="visit-body">'+(im||t?challenge:'')+'<dl class="visit-facts">'+(im?'<div><dt>'+tr('¿De dónde viene este ejemplo?','Where is this example from?')+'</dt><dd>'+esc(places)+'</dd></div>':'')+
    '<div><dt>'+tr('¿De qué época hablamos?','What period are we exploring?')+'</dt><dd>'+esc(fieldTime(primary,dating,tr))+'</dd></div></dl>'+
    '<details class="visit-sources"><summary>'+icon('sources')+tr('Fuentes y detalles de la pieza','Sources and object details')+'</summary><div>'+scholarship+'</div></details></div>';

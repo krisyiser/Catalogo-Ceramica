@@ -43,7 +43,7 @@
 .fold-source {visibility:hidden;}
 @media (max-width: 760px) {
   .specimen-paper {
-    inset: auto 8px max(8px,env(safe-area-inset-bottom));
+    inset: auto max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
     width: auto;
     margin: 0;
     height: 78dvh;
@@ -67,11 +67,11 @@
     linear-gradient(115deg,#103e40,#1a6157);
 }
 .visit-bar,.visit-label,.visit-kicker {display:flex;align-items:center;gap:8px;}
-.visit-bar {justify-content:space-between;}
+.visit-bar {min-height:44px;padding-right:50px;}.visit-tools {position:sticky;top:0;z-index:2;height:0;display:flex;justify-content:flex-end;padding-inline-end:clamp(12px,3vw,22px);pointer-events:none;}.visit-tools button {pointer-events:auto;flex:none;margin-top:12px;}
 .visit-label,.visit-kicker {font:750 .79rem/1.35 DM,sans-serif;letter-spacing:.075em;text-transform:uppercase;}
 .visit-label {color:#d0f3d7;}
 .visit-label svg {width:29px;height:29px;padding:4px;border-radius:8px;color:#153e3b;background:#f5ca73;}
-.visit-bar button {display:grid;place-items:center;background:#103e40;color:#fff8e6;width:44px;height:44px;border-radius:50%;border:1px solid #93baab;}
+.visit-tools button {display:grid;place-items:center;background:#103e40;color:#fff8e6;width:44px;height:44px;border-radius:50%;border:1px solid #93baab;}
 .specimen-paper .visit-head h2 {font:normal clamp(2rem,7.1vw,2.85rem)/1.04 Instrument,Georgia,serif;color:#fff6df;letter-spacing:-.018em;margin:2px 0 0;text-wrap:balance;overflow-wrap:anywhere;}
 .specimen-paper .visit-head .sheet-grip {position:relative;inset:auto; margin:-10px auto -8px; height:24px;background:none;}
 .visit-head .sheet-grip i {background:#b0d2bf;}
@@ -108,4 +108,9 @@
   .specimen-paper {height:85dvh;}
   .visit-head {padding:10px 16px 16px;}
   .visit-body {padding:13px 15px 20px;}
+}
+
+@media (max-height:500px) and (orientation:landscape) {
+  .image-room .lens-top,.panel-head {padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));}
+  .image-room .lens-stage {margin-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));}
 }
