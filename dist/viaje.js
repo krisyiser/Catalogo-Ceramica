@@ -51,13 +51,29 @@ const Recorrido=(()=>{
  function drawer(t,r,imageId,button){
   const d=document.querySelector('.specimen-dialog'),im=I[imageId]||(t?figureFor(t):I[choice[r.id]]);
   const rr=t?recordsFor(t):[r];const heading=t?t.denominación:dateName(r);
-  d.querySelector('.drawer-content').innerHTML='<button class="sheet-grip" data-sheet aria-expanded="false" aria-label="'+tr('Expandir o contraer la ficha','Expand or collapse the sheet')+'"><i></i></button><div class="drawer-top"><span class="overline">'+tr('Cuaderno de campo','Field notes')+'</span><button data-close>'+tr('Cerrar','Close')+' ×</button></div><h2 id="specimen-title">'+esc(heading)+'</h2>'+
-   (im?'<figure class="drawer-plate"><button class="open-lens" data-lens="'+im.id+'" aria-label="'+tr('Ampliar imagen','Enlarge image')+'"><img width="'+im.ancho_px+'" height="'+im.alto_px+'" src="'+esc(im.archivo)+'" alt="'+esc(im.descripción)+'"><span>'+AtlasTouch.icon('expand')+' '+tr('Ampliar','Enlarge')+'</span></button><figcaption>'+esc(im.procedencia)+'</figcaption></figure>':'')+
-   (!rr.length?'<p class="period-pill">'+tr('Por fechar · sin intervalo acreditado','Undated · no documented interval')+'</p>':'')+
-   (t?'<p>'+esc(t.estado_iconográfico)+'</p>'+src(t.fuente,t.página):'')+
+  const primary = rr.find(x => x.id === button.dataset.origin) || rr[0];
+  const [question, hint] = fieldPrompt(im,t,tr);
+  const icon = AtlasTouch.icon;
+  const places = fieldPlace(im,tr);
+  const label = im?.id === 'IMG-211' ? tr('Dibujo de reconstrucción','Reconstruction drawing')
+   : ['Serafín','Isla de Sacrificios'].includes(places) ? tr('Ejemplo regional','Regional example')
+   : im && /fotograf/i.test(im.descripción) ? tr('Fotografía de la pieza','Object photograph')
+   : !im && !t ? tr('Historia de la región','Regional history') : tr('Explora la cerámica','Explore pottery');
+  const visual = im
+   ? '<figure class="visit-figure"><button class="open-lens" data-lens="'+esc(im.id)+'" aria-label="'+tr('Ampliar imagen','Enlarge image')+'"><img width="'+im.ancho_px+'" height="'+im.alto_px+'" src="'+esc(im.archivo)+'" alt="'+esc(im.descripción)+'"><span>'+icon('expand')+' '+tr('Ver de cerca','Look closer')+'</span></button></figure>'
+   : t ? '<p class="visit-pending">'+icon('sources')+tr('Conocemos este nombre por los libros. Aún buscamos una imagen confirmada.','We know this name from books. We are still looking for a confirmed image.')+'</p>' : '';
+  const challenge = '<aside class="visit-challenge"><p class="visit-kicker">'+icon('images')+tr(im?'Misión de observación':'Misión de palabras',im?'Look closely':'Word detective')+'</p><p class="visit-question">'+esc(question)+'</p><details><summary>'+tr('Descubrir la pista','Reveal the hint')+'</summary><p>'+esc(hint)+'</p></details></aside>';
+  const scholarship = (t?'<p>'+esc(t.estado_iconográfico)+'</p>'+src(t.fuente,t.página):'')+
    rr.map(x=>'<div class="record-time"><b>'+esc(dating(x))+'</b><p>'+esc(x.fase)+' · '+esc(x.lugar)+'</p><p>'+esc(x.nota)+'</p>'+src(x.fuente,x.página)+' · '+link('fecha/'+x.id,tr('Registro cronológico','Dating record'))+'</div>').join('')+
-   (!t?'<div class="rowlinks">'+chips(r.denominaciones,T,'ficha','denominación')+'</div>':'')+(im?'<details class="drawer-notes"><summary>'+tr('Escala, procedencia y créditos','Scale, origin and credits')+'</summary>'+table([[tr('Escala','Scale'),esc(im.escala)],[tr('Fuente','Source'),src(im.fuente,im.página)],[tr('Derechos','Rights'),esc(im.derechos)]])+link('imagen/'+im.id,tr('Ver figura original','View original figure'))+'</details>':'')+
-   (t?link('ficha/'+t.id,tr('Ficha académica completa','Full scholarly record'),'btn'):'')+(en()?'<p class="meta">Scholarly records retain the original Spanish terminology.</p>':'');
+   (!t?'<div class="rowlinks">'+chips(r.denominaciones,T,'ficha','denominación')+'</div>':'')+
+   (im?table([[tr('Figura','Figure'),esc(im.figura)],[tr('Procedencia del ejemplar','Origin of the example'),esc(im.procedencia)],[tr('Escala','Scale'),esc(im.escala)],[tr('Fuente','Source'),src(im.fuente,im.página)],[tr('Derechos','Rights'),esc(im.derechos)]])+link('imagen/'+im.id,tr('Consultar la imagen original','View original figure')):'')+
+   (t?link('ficha/'+t.id,tr('Ficha académica completa','Full scholarly record'),'btn'):'')+(en()?'<p class="meta">Source records retain the original Spanish terminology.</p>':'');
+  d.querySelector('.drawer-content').innerHTML=
+   '<div class="visit-head"><button class="sheet-grip" data-sheet aria-expanded="false" aria-label="'+tr('Expandir o contraer la ficha','Expand or collapse the sheet')+'"><i></i></button>'+
+   '<div class="visit-bar"><span class="visit-label">'+icon('catalog')+label+'</span><button data-close aria-label="'+tr('Cerrar ficha','Close record')+'">'+icon('close')+'</button></div><h2 id="specimen-title">'+esc(heading)+'</h2></div>'+
+   visual+'<div class="visit-body">'+(im||t?challenge:'')+'<dl class="visit-facts">'+(im?'<div><dt>'+tr('¿De dónde viene este ejemplo?','Where is this example from?')+'</dt><dd>'+esc(places)+'</dd></div>':'')+
+   '<div><dt>'+tr('¿De qué época hablamos?','What period are we exploring?')+'</dt><dd>'+esc(fieldTime(primary,dating,tr))+'</dd></div></dl>'+
+   '<details class="visit-sources"><summary>'+icon('sources')+tr('Fuentes y detalles de la pieza','Sources and object details')+'</summary><div>'+scholarship+'</div></details></div>';
   fold.open(button);
  }
  function leave(){abort?.abort();observer?.disconnect();document.body.classList.remove('drawer-open','room-open','lens-open')}
