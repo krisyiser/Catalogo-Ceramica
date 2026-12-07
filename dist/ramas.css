@@ -294,3 +294,25 @@ body.viewer-body {background:#071722;}
 @media (prefers-reduced-motion:reduce) {
   .atlas-space i {transform:none!important;}
 }
+
+/* Sensor offsets compose with the existing scroll transforms. */
+.space-haze {translate:calc(-24px * var(--tilt-x,0)) calc(-18px * var(--tilt-y,0));}
+.space-far {inset-block:-10px;left:-14px;translate:calc(-12px * var(--tilt-x,0)) calc(-9px * var(--tilt-y,0));right:-411px;}
+.space-near {inset-block:-20px;left:-25px;translate:calc(-23px * var(--tilt-x,0)) calc(-17px * var(--tilt-y,0));right:-638px;}
+.river-world .epoch,.interval-bracket,.register-fork,.register-root,.register-row::before {
+  translate:calc(6px * var(--tilt-x,0)) calc(4px * var(--tilt-y,0));
+}
+.river-leaf,.archive-leaf {translate:calc(-1.5px * var(--tilt-x,0)) calc(-1px * var(--tilt-y,0));}
+.archive-sprout {height:calc(var(--sprout-height) - 5px * var(--tilt-y,0));}
+.river-nav {position:relative;}
+.tilt-toggle {min-height:44px;min-width:52px;border:1px solid #90b5ae;border-radius:16px;padding:4px 10px;background:#173641;color:#eef6ed;font:600 .86rem DM,sans-serif;}
+.tilt-toggle[aria-pressed=true] {background:#a3dfcc;color:#113739;}
+.tilt-status:not(:empty) {position:absolute;z-index:5;right:0;bottom:100%;padding:9px 12px;border-radius:10px;background:#163643;color:#fff9e8;font-size:.9rem;max-width:100%;box-shadow:0 2px 8px #07152680;}
+@media (max-width:520px) {.river-nav:has(.tilt-toggle:not([hidden])) {gap:6px;}.river-nav:has(.tilt-toggle:not([hidden])) select {min-width:0;max-width:38%;}}
+@media (max-height:500px) and (orientation:landscape) {
+  .river-nav:has(.tilt-toggle:not([hidden])) .extent {display:none;}
+  .tilt-status:not(:empty) {top:100%;bottom:auto;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .tilt-toggle {display:none;}
+}

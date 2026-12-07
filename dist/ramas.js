@@ -68,7 +68,7 @@ function ContinuousTimeline(root, options){
  '<div class="river-bar"><div><b>'+periodName+'</b><span> · Pascual Soto, 2013</span></div><div class="zoom"><button data-scale="-1" aria-label="'+markup('Alejar','Zoom out')+'">−</button><output>1×</output><button data-scale="1" aria-label="'+markup('Acercar','Zoom in')+'">+</button></div></div>'+
  '<div class="river-hint">'+markup('Desliza por los periodos y sigue la rama punteada hasta el inventario A–Z.','Swipe through the periods and follow the dotted branch to the A–Z inventory.')+'</div>'+
  '<div class="map-scroll river-scroll" tabindex="0" role="region" aria-label="'+markup('Recorrido por los periodos y el inventario','Timeline and inventory journey')+'"><div class="river-world"><svg class="river-lines" aria-hidden="true"></svg>'+segmentHTML+leafHTML+'<p class="empty-era">'+markup('Sin ejemplares fechados en este periodo','No dated specimens for this period')+'</p>'+inventory+'</div></div>'+
- '<div class="river-nav"><select aria-label="'+markup('Ir a una sección del recorrido','Go to a section')+'"><optgroup label="'+periodName+'">'+eras.map((e,i)=>'<option value="'+i+'">'+esc(noun(e))+'</option>').join('')+'</optgroup><optgroup label="'+inventoryTag+'"><option value="inventory">'+inventoryTag+'</option></optgroup></select><input type="range" min="0" max="1000" step="1" aria-label="'+markup('Desplazar el recorrido completo','Pan the entire journey')+'"><span class="extent"></span></div></section>'+guide;
+ '<div class="river-nav"><select aria-label="'+markup('Ir a una sección del recorrido','Go to a section')+'"><optgroup label="'+periodName+'">'+eras.map((e,i)=>'<option value="'+i+'">'+esc(noun(e))+'</option>').join('')+'</optgroup><optgroup label="'+inventoryTag+'"><option value="inventory">'+inventoryTag+'</option></optgroup></select><input type="range" min="0" max="1000" step="1" aria-label="'+markup('Desplazar el recorrido completo','Pan the entire journey')+'"><span class="extent"></span><button class="tilt-toggle" type="button" aria-pressed="false" hidden>'+markup('Inclinar','Tilt')+'</button><span class="tilt-status" role="status"></span></div></section>'+guide;
  const sc=map.querySelector('.river-scroll'),world=sc.firstElementChild, svg=world.querySelector('svg');
  const readout=map.querySelector('.zoom output'),slider=map.querySelector('input[type=range]'),select=map.querySelector('.river-nav select');
  const zoomButtons=map.querySelectorAll('[data-scale]');
@@ -127,6 +127,14 @@ function ContinuousTimeline(root, options){
  const min=.75,max=4;
  const center=()=>positionAt(sc.scrollLeft+sc.clientWidth/2,scale);
  function measureLabels(){leaves.forEach(l=>{l.captionHeight=l.node.querySelector('.twig-caption').offsetHeight})}
+ let tiltX=0,tiltY=0;
+ function connectBranch(leaf){
+  const {ox,rootY,x,tipY,bend}=leaf.geometry;
+  const startX=ox+6*tiltX,startY=rootY+4*tiltY;
+  const endX=x-1.5*tiltX,endY=tipY-tiltY;
+  const d='M '+startX+' '+startY+' C '+startX+' '+(startY+bend*.63)+' '+endX+' '+(endY-bend*.6)+' '+endX+' '+endY;
+  for(const path of [leaf.stem,leaf.reveal,leaf.tip])path.setAttribute('d',d);
+ }
  function layout(){
   const h=sc.clientHeight,mid=h*.5,subAlpha=ratio(1.05,1.75,scale),phaseAlpha=ratio(1.95,2.85,scale);
   const thick=46+20*subAlpha+18*phaseAlpha;
@@ -157,8 +165,8 @@ function ContinuousTimeline(root, options){
    l.x=x+lead;l.node.style.left=x+'px';l.node.style.top=tip+'px';
    const available=halfSpace-gap-l.captionHeight-14;
    l.node.style.setProperty('--node-size',Math.max(30,Math.min(available,78+16*(scale-1)))+'px');
-   const d='M '+ox+' '+root+' C '+ox+' '+(root+side*gap*.63)+' '+x+' '+(tip-side*gap*.6)+' '+x+' '+tip;
-   l.stem.setAttribute('d',d);l.reveal.setAttribute('d',d);l.tip.setAttribute('d',d);
+   l.geometry={ox,rootY:root,x,tipY:tip,bend:side*gap};
+   connectBranch(l);
    l.mask.setAttribute('x',Math.min(ox,x)-10);l.mask.setAttribute('y',Math.min(root,tip)-10);
    l.mask.setAttribute('width',Math.abs(ox-x)+20);l.mask.setAttribute('height',Math.abs(root-tip)+20);
   });
@@ -368,6 +376,12 @@ function ContinuousTimeline(root, options){
   const position=camera.position;lastWidth=sc.clientWidth;lastHeight=sc.clientHeight;stopMotion();measureLabels();layout();sc.scrollLeft=screenX(position,scale)-lastWidth/2;paint();
  });
  const initial=camera.position;lastWidth=sc.clientWidth;lastHeight=sc.clientHeight;measureLabels();layout();sc.scrollLeft=screenX(initial,scale)-sc.clientWidth/2;motionPreference();observer.observe(sc);
+ bindAtlasTilt(root,camera,reduce,signal,tr,(x,y)=>{
+  tiltX=x;tiltY=y;
+  root.style.setProperty('--tilt-x',x.toFixed(4));root.style.setProperty('--tilt-y',y.toFixed(4));
+  leaves.forEach(connectBranch);
+  drawGrains();
+ });
  if(!camera.introSeen){
   camera.introSeen=true;
   if(['','#inicio','#contenido','#cronologia'].includes(location.hash)){
