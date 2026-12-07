@@ -142,7 +142,11 @@ function ContinuousTimeline(root, options){
   world.style.setProperty('--rail-top',(mid-thick/2)+'px');world.style.setProperty('--rail-size',thick+'px');
   world.style.setProperty('--sub-h',20*subAlpha+'px');world.style.setProperty('--phase-h',18*phaseAlpha+'px');
   world.style.setProperty('--sub-a',subAlpha);world.style.setProperty('--phase-a',phaseAlpha);
-  segments.forEach((el,i)=>{el.style.left=ends[i]*scale+'px';el.style.width=spans[i]*scale+'px'});
+  segments.forEach((el,i)=>{
+   const start=ends[i]*scale;
+   el.style.left=start+'px';el.style.width=spans[i]*scale+'px';
+   el.style.setProperty('--facet-origin',start+'px');
+  });
   world.querySelector('.empty-era').style.left=(spans[0]*scale/2)+'px';
   const halfSpace=(h-thick)/2,preferredGap=bound((h-thick)*.19,19,76);
   leaves.forEach(l=>{
@@ -165,8 +169,24 @@ function ContinuousTimeline(root, options){
   });
   readout.textContent=+scale.toFixed(2)+'×';zoomButtons[0].disabled=scale<=min+.001;zoomButtons[1].disabled=scale>=max-.001;
  }
+ const space=root.querySelector('.atlas-space');
+ const haze=space.querySelector('.space-haze'),farDust=space.querySelector('.space-far'),nearDust=space.querySelector('.space-near');
+ let lastDrift;
+ function paintDepth(left){
+  const drift=reduce.matches?0:left;
+  if(drift===lastDrift)return;
+  lastDrift=drift;
+  // Each repeat is a seamless texture. Only the three decorative planes move.
+  farDust.style.transform='translateX('+(-(drift*.045)%397)+'px)';
+  nearDust.style.transform='translateX('+(-(drift*.19)%613)+'px)';
+  haze.style.transform='translate('+(-Math.sin(drift/1600)*28)+'px,'+(Math.sin(drift/2200)*9)+'px)';
+  world.style.transform=reduce.matches?'none':'translateY('+(2.5*Math.sin(drift/210))+'px)';
+ }
  function paint(){
   const left=sc.scrollLeft,width=sc.clientWidth,right=left+width;
+  paintDepth(left);
+  const light=left+width*.44-leadSpace(scale)-75;
+  world.style.setProperty('--rail-light',light+'px');
   leaves.forEach(l=>{
    // The same camera position always produces the same frame, even mid-gesture.
    const depth=Math.min(l.x-left,right-l.x);

@@ -213,3 +213,84 @@
   .viewer-body .head-tools {gap:3px;}
   .viewer-head .locale button {min-width:37px;}
 }
+/* A quiet volume behind the route; the evidence and its pointer targets share the original plane. */
+body.viewer-body {background:#071722;}
+.viewer-body::before {
+  background:radial-gradient(ellipse at 72% -33%,#24485b,transparent 63%),
+    linear-gradient(155deg,#071925,#0a1728 63%,#11182a);
+}
+.viewer-body::after {display:none;}
+.atlas-space {position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;}
+.atlas-space i {display:block;position:absolute;pointer-events:none;}
+.space-haze {
+  inset:-38px;
+  background:
+    radial-gradient(ellipse at 10% 44%,#55b7b34a 0%,#2b6d7430 21%,transparent 52%),
+    radial-gradient(ellipse at 85% 63%,#9684ba4a,transparent 46%),
+    radial-gradient(ellipse at 53% 95%,#0f353f8a,transparent 56%);
+}
+.space-haze::after {
+  content:"";position:absolute;inset:7% -10% 0;
+  transform:rotate(-13deg);
+  background:radial-gradient(ellipse 52% 12% at 47% 51%,#79c3bd14,transparent),
+    radial-gradient(ellipse 27% 3% at 73% 49%,#c8b1f315,transparent);
+}
+.space-far,.space-near {inset:0; background-repeat:repeat;}
+.space-far {right:-397px;background-size:397px 281px;background-image:
+  radial-gradient(circle at 17px 81px,#9bcac28a .65px,transparent 1.1px),
+  radial-gradient(circle at 188px 17px,#c8d3c272 .9px,transparent 1.5px),
+  radial-gradient(circle at 91px 195px,#aac5cc84 .7px,transparent 1.1px),
+  radial-gradient(circle at 231px 240px,#9ccfc46b .8px,transparent 1.3px),
+  radial-gradient(circle at 342px 151px,#c3e9d363 .85px,transparent 1.3px),
+  radial-gradient(circle at 298px 49px,#b7e3dc5c .6px,transparent 1px);}
+.space-near {right:-613px;background-size:613px 411px;background-image:
+  radial-gradient(circle at 39px 192px,#fbdfaa9c 0px,#f6dbb829 1.4px,transparent 4px),
+  radial-gradient(circle at 316px 39px,#e3fff4a8 .8px,#c6fce02e 1.6px,transparent 3.2px),
+  radial-gradient(circle at 470px 318px,#a6f2e375 .5px,#a6f2e31a 1.6px,transparent 4px),
+  radial-gradient(circle at 161px 377px,#dabd9750 .9px,transparent 1.8px);}
+.river-world::before {
+  content:"";position:absolute;pointer-events:none;left:0;width:var(--axis-end);
+  top:calc(var(--rail-top) + var(--rail-size) + 10px);height:clamp(30px,6vh,68px);
+  background:radial-gradient(ellipse at center,#00091472,transparent 74%);
+}
+.river-world .epoch {
+  color:#fff9e9;border:0;
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--ink) 41%,#142738c9) 0%,
+    color-mix(in srgb,var(--ink) 14%,#152b38ac) 34%,
+    color-mix(in srgb,var(--ink) 20%,#152538bd) 88%,
+    color-mix(in srgb,var(--ink) 44%,#193844) 100%);
+  box-shadow:inset 0 1px 0 #f3fff0bd,inset 1px 0 0 #d9fcf449,
+    0 8px 15px -11px var(--ink),0 25px 25px -15px #000c;
+}
+.river-world .epoch::before {
+  inset:auto 0 100%;height:6px;transform:skewX(-48deg);transform-origin:bottom left;
+  border:0;border-block-start:1px solid color-mix(in srgb,var(--ink),#fff 32%);
+  background:linear-gradient(0deg,color-mix(in srgb,var(--ink) 72%,#eaffef),
+    color-mix(in srgb,var(--ink) 36%,#213e50));
+}
+.river-world .epoch::after {
+  content:"";position:absolute;inset:100% 0 auto;height:3px;pointer-events:none;
+  background:linear-gradient(180deg,var(--ink),color-mix(in srgb,var(--ink) 26%,#152a39));
+  box-shadow:0 3px 7px color-mix(in srgb,var(--ink) 28%,transparent);
+}
+.epoch-name {color:inherit;text-shadow:0 1px 3px #071722;}
+.epoch-name small {color:color-mix(in srgb,var(--ink) 40%,#fff);}
+.epoch-name:hover {background:#ffffff12;}
+@media (prefers-reduced-motion:no-preference) {
+  .river-world .epoch-name {
+    background-image:linear-gradient(116deg,transparent 18%,#e5fff60b 41%,#e5fff622 48%,transparent 50%,#d9fff50d 56%,transparent 76%);
+    background-size:150px 100%;background-repeat:no-repeat;
+    background-position:calc(var(--rail-light,0px) - var(--facet-origin,0px)) 0;
+  }
+}
+.river-leaf .twig-art,.river-leaf:is(:hover,:focus-visible) .twig-art {
+  border-color:#f9f3d6c9;
+  box-shadow:0 0 0 2px #163a46,0 0 0 3px var(--ink),0 0 13px color-mix(in srgb,var(--ink) 30%,transparent),
+    2px 6px 0 -2px #18323e,4px 13px 10px -5px #010f1bd9;
+}
+.archive-print:not(.pending) {box-shadow:inset 0 0 0 1px #fff4d6,1px 3px 0 #937f5e,
+  3px 9px 12px -4px #010c16cc,0 0 8px #eed3a126;}
+@media (prefers-reduced-motion:reduce) {
+  .atlas-space i {transform:none!important;}
+}
